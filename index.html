@@ -123,6 +123,54 @@ th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);white-spac
 .guest-offer p{margin-bottom:0}
 .entry-actions{display:grid;gap:8px;margin:18px 0 8px}
 #history-page{width:min(100% - 32px,900px)}
+#exams{width:min(100% - 32px,900px)}
+.exam-eyebrow{display:inline-block;margin-bottom:10px;color:var(--blue);font-size:13px;font-weight:750;letter-spacing:.04em;text-transform:uppercase}
+.exam-lead{max-width:650px;color:var(--muted)}
+.exam-notice{padding:12px 15px;border:1px solid #d9e1fb;border-radius:14px;background:#f4f7ff;color:#344164;font-size:14px;margin:18px 0}
+.exam-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:20px}
+.exam-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.exam-card.available{border-color:#aabafa;background:#fbfcff}
+.exam-card h2{margin:0;font-size:18px}
+.exam-card p{margin:0;color:var(--muted);font-size:14px}
+.exam-card .secondary,.exam-card .primary{margin-top:auto;width:100%}
+.exam-badge{align-self:flex-start;padding:3px 9px;border-radius:99px;background:#edf0f5;color:#4c596c;font-size:12px;font-weight:700}
+.exam-card.available .exam-badge{background:#e5ebff;color:var(--blue)}
+.exam-steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;padding:0;list-style:none;font-size:13px}
+.exam-steps li{padding:5px 10px;border-radius:99px;background:var(--panel);color:var(--muted)}
+.exam-steps li[aria-current=step]{background:#e5ebff;color:var(--blue);font-weight:700}
+.exam-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:20px 0 12px}
+.exam-toolbar h2{margin:0}
+.exam-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:17px}
+.exam-topic-group{margin:16px 0 20px}
+.exam-topic-group h2{margin:0 0 12px}
+.exam-topic-group summary{padding:12px 0;margin-bottom:8px;color:var(--ink);font-size:18px;font-weight:700}
+.exam-topic-group .exam-topics{margin-bottom:0}
+.exam-topic{display:flex;gap:11px;align-items:flex-start;min-height:86px;padding:14px;border:1px solid var(--line);border-radius:15px;cursor:pointer}
+.exam-topic:has(input:checked){border-color:var(--blue);background:#f7f9ff}
+.exam-topic input{width:19px;height:19px;flex:none;margin:2px 0 0;accent-color:var(--blue)}
+.exam-topic strong,.exam-topic small{display:block}
+.exam-topic small{color:var(--muted);font-weight:450;margin-top:3px}
+.exam-selection-status{min-height:21px;color:var(--muted);font-size:14px;margin:0 0 12px}
+.exam-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.exam-actions .primary{width:auto;min-width:200px}
+.exam-plan-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
+.exam-plan-summary div{padding:15px;border-radius:15px;background:var(--panel)}
+.exam-plan-summary strong{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.exam-plan-summary span{color:var(--muted);font-size:14px}
+.exam-plan-list{display:grid;gap:10px;margin:16px 0}
+.exam-plan-group{display:grid;gap:10px}
+.exam-plan-group h2{margin:8px 0 2px}
+.exam-plan-group summary{padding:12px 0;margin:0;color:var(--ink);font-size:18px;font-weight:700}
+details.exam-plan-group:not([open]) .exam-plan-card{display:none}
+.exam-plan-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px;border:1px solid var(--line);border-radius:16px}
+.exam-plan-card h3{font-size:17px;margin:0 0 3px}
+.exam-plan-card p{font-size:14px;color:var(--muted);margin:0}
+.exam-plan-card progress{width:100%;max-width:280px;height:8px;margin-top:10px;accent-color:var(--blue)}
+.exam-plan-card button{white-space:nowrap}
+.exam-placeholder{padding:20px;border:1px dashed #aeb8c7;border-radius:16px;background:var(--panel);color:var(--muted);margin:15px 0 20px}
+.exam-preview-flow{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 0;padding:0;list-style:none;font-size:13px}
+.exam-preview-flow li{padding:6px 9px;border-radius:10px;background:#edf0f6}
+@media(max-width:640px){.exam-grid{grid-template-columns:1fr}.exam-topics{grid-template-columns:1fr}.exam-plan-card{grid-template-columns:1fr}.exam-plan-card button{justify-self:start}.exam-actions .primary{width:100%}}
 #history-more{margin-top:15px}
 .report-panel{margin:0 0 24px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 .report-panel .primary{max-width:330px}
@@ -157,6 +205,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin:0 16px 20px}
 <div class="brand"><span class="mark" aria-hidden="true">∑</span> Тренажёр по математике</div>
 <nav class="menu" aria-label="Разделы">
 <button class="link" id="practice-link" type="button" hidden>Тренировка</button>
+<button class="link" id="exams-link" type="button" hidden>Подготовка к экзамену</button>
 <button class="link" id="history-link" type="button" hidden>Моя история</button>
 <button class="link" id="nav" type="button" hidden>Метрики</button>
 <button class="link" id="logout" type="button" hidden>Выйти</button>
@@ -173,6 +222,54 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin:0 16px 20px}
 <button class="secondary" id="home-guest" type="button">Попробовать без входа</button>
 </div>
 <p class="sm">В гостевом режиме попытки не сохраняются.</p>
+</div></article>
+</main>
+<main id="exams" hidden>
+<article class="surface"><div class="inner">
+<section id="exam-choose" aria-labelledby="exam-choose-title">
+<span class="exam-eyebrow">Новый раздел · превью</span>
+<h1 id="exam-choose-title" tabindex="-1">Подготовка к экзамену</h1>
+<p class="exam-lead">Выбери экзамен, отметь темы и посмотри, как будет устроен план подготовки.</p>
+<div class="exam-notice">Сейчас доступно превью маршрута. Задания, проверка ответов и сохранение прогресса появятся после загрузки базы.</div>
+<div class="exam-grid" aria-label="Экзамены">
+<article class="exam-card available"><span class="exam-badge">Превью доступно</span><h2>ЕГЭ · профильная математика</h2><p>Выбор тем и план по три задания на тему.</p><button class="primary" id="exam-open" type="button">Открыть превью</button></article>
+<article class="exam-card"><span class="exam-badge">Скоро</span><h2>ЕГЭ · базовая математика</h2><p>Подготовка появится позже.</p><button class="secondary" type="button" disabled>Скоро</button></article>
+<article class="exam-card"><span class="exam-badge">Скоро</span><h2>ОГЭ · математика</h2><p>Подготовка появится позже.</p><button class="secondary" type="button" disabled>Скоро</button></article>
+</div>
+</section>
+<section id="exam-topics-step" aria-labelledby="exam-topics-title" hidden>
+<span class="exam-eyebrow">ЕГЭ · профильная математика</span>
+<ol class="exam-steps" aria-label="Этапы подготовки"><li>1. Экзамен</li><li aria-current="step">2. Темы</li><li>3. План</li></ol>
+<h1 id="exam-topics-title" tabindex="-1">Какие темы отработать?</h1>
+<p class="exam-lead">Можно выбрать несколько тем или добавить все сразу. В плане каждая тема содержит три задания.</p>
+<div class="exam-notice">Темы перенесены из предоставленного списка ЕГЭ. Подтемы и задания появятся после загрузки базы; пока каждая выбранная тема показывает только превью плана на 3 задания.</div>
+<div class="exam-toolbar"><h2>Темы для плана</h2><button class="secondary" id="exam-select-all" type="button">Готовиться по всем темам</button></div>
+<div id="exam-topic-list" role="group" aria-label="Темы для подготовки"></div>
+<p class="exam-selection-status" id="exam-selection-status" role="status" aria-live="polite"></p>
+<div class="exam-actions"><button class="primary" id="exam-build-plan" type="button" disabled>Посмотреть план</button><button class="link" id="exam-back-choose" type="button">Назад к экзаменам</button></div>
+</section>
+<section id="exam-plan-step" aria-labelledby="exam-plan-title" hidden>
+<span class="exam-eyebrow">ЕГЭ · профильная математика · превью</span>
+<ol class="exam-steps" aria-label="Этапы подготовки"><li>1. Экзамен</li><li>2. Темы</li><li aria-current="step">3. План</li></ol>
+<h1 id="exam-plan-title" tabindex="-1">Твой план подготовки</h1>
+<p class="exam-lead">Начни с любой темы. После загрузки заданий здесь появится прогресс по каждому ответу.</p>
+<div class="exam-plan-summary"><div><strong id="exam-plan-topics-count">0</strong><span>Тем в плане</span></div><div><strong id="exam-plan-tasks-count">0</strong><span>Заданий · пока 0 выполнено</span></div></div>
+<div class="exam-notice">Прогресс 0/3 на карточках ниже показывает будущий формат. В этом превью ответы не проверяются и ничего не сохраняется.</div>
+<div class="exam-plan-list" id="exam-plan-list"></div>
+<button class="secondary" id="exam-edit-topics" type="button">Изменить темы</button>
+</section>
+<section id="exam-task-step" aria-labelledby="exam-task-title" hidden>
+<span class="exam-eyebrow">ЕГЭ · профильная математика · превью</span>
+<div class="training-progress"><div class="progress-label"><strong id="exam-task-position">Задание 1 из 3</strong><span>Выполнено: 0 · Осталось: 3</span></div><progress max="3" value="0" aria-label="Прогресс темы"></progress></div>
+<h1 id="exam-task-title" tabindex="-1">Тренировка по теме</h1>
+<div class="context"><span class="tag" id="exam-task-topic" style="--topic:var(--blue)"></span></div>
+<p class="exam-placeholder">Здесь появится условие первого задания из загруженной базы.</p>
+<label for="exam-answer-preview">Ответ</label><input id="exam-answer-preview" class="response" type="text" placeholder="Введите ответ" disabled>
+<div class="exam-actions"><button class="primary" type="button" disabled>Проверить</button><button class="secondary" type="button" disabled>Посмотреть решение</button></div>
+<p class="sm" style="margin-top:12px">После проверки ученик увидит результат. При ошибке объяснение откроется по кнопке «Посмотреть решение».</p>
+<ol class="exam-preview-flow" aria-label="Будущий порядок действий"><li>Ответ</li><li>Проверка</li><li>Решение по запросу</li><li>Следующее задание</li></ol>
+<button class="link back" id="exam-back-plan" type="button">Вернуться к плану</button>
+</section>
 </div></article>
 </main>
 <main id="account" hidden>
@@ -368,6 +465,119 @@ const topics = [
   ['текстовые задачи', 'Текстовые задачи', 'движение, работа, проценты', '#9e4708'],
 ];
 const levels = ['простая', 'средняя', 'сложная'];
+const examTopicGroups = [
+  {id:'main',title:'Основные темы',items:[
+    ['1','1. Планиметрия'],['2','2. Векторы'],['3','3. Стереометрия'],
+    ['4','4. Начала теории вероятностей'],['5','5. Вероятности сложных событий'],
+    ['6','6. Простейшие уравнения'],['7','7. Вычисления и преобразования'],
+    ['8','8. Производная и первообразная'],['9','9. Задачи с прикладным содержанием'],
+    ['10','10. Текстовые задачи'],['11','11. Графики функций'],
+    ['12','12. Наибольшее и наименьшее значения функций'],['13','13. Уравнения'],
+    ['14','14. Стереометрическая задача'],['15','15. Неравенства'],
+    ['16','16. Финансовая математика'],['17','17. Планиметрическая задача'],
+    ['18','18. Задача с параметром'],['19','19. Числа и их свойства'],
+  ]},
+  {id:'extra',title:'Дополнительные задания для подготовки',items:[
+    ['d1','Д1. Чтение графиков и диаграмм'],['d2','Д2. Простейшие текстовые задачи'],
+    ['d3','Д3. Выбор оптимального варианта'],['d4','Д4. Квадратная решётка, координатная плоскость'],
+    ['d5','Д5. Планиметрия: вычисление длин и площадей'],['d6','Д6. Планиметрия'],
+    ['d7','Д7. Задачи с прикладным содержанием'],['d8','Д8 C1. Уравнения, системы уравнений'],
+    ['d10-c2','Д10 C2. Сложная стереометрия'],['d10-graphs','Д10. Графики функций'],
+    ['d11','Д11 C3. Простые системы неравенств'],['d12','Д12 C3. Сложные неравенства'],
+    ['d13','Д13 C3. Системы сложных неравенств'],
+    ['d14','Д14 C4. Многоконфигурационная планиметрическая задача'],
+    ['d15','Д15 C4. Сложная планиметрия'],['d16','Д16 C5. Сложные практические задачи'],
+    ['d17','Д17 C6. Сложные задачи с параметром'],['d18','Д18 C7. Числа и их свойства'],
+    ['d19','Д19 C7. Сложные задачи на числа и их свойства'],['d20','Д20. Статистика'],
+    ['d21','Д21. Финансовая математика'],['d22','Д22 C8. Задачи на оптимальный выбор'],
+  ]},
+];
+const examTopics = examTopicGroups.flatMap(group => group.items.map(([id,title]) =>
+  ({id:`${group.id}-${id}`,title,group:group.id})));
+// Превью экзамена не использует банк заданий и не сохраняет выбранные темы.
+let examStage = 'choose';
+const examSelectedTopics = new Set();
+function showExamStage(stage) {
+  examStage = stage;
+  const ids = {choose:'exam-choose',topics:'exam-topics-step',plan:'exam-plan-step',task:'exam-task-step'};
+  for (const [name,id] of Object.entries(ids)) $(id).hidden = name !== stage;
+  const heading = $(ids[stage]).querySelector('h1');
+  if (!$('exams').hidden && heading) heading.focus();
+}
+function updateExamSelection() {
+  const count = examSelectedTopics.size;
+  $('exam-selection-status').textContent = count ? `Выбрано тем: ${count} · заданий в плане: ${count * 3}` : 'Выбери хотя бы одну тему.';
+  $('exam-build-plan').disabled = count === 0;
+}
+for (const group of examTopicGroups) {
+  const section = document.createElement(group.id === 'extra' ? 'details' : 'section');
+  section.className = 'exam-topic-group';
+  const heading = document.createElement(group.id === 'extra' ? 'summary' : 'h2');
+  heading.textContent = `${group.title} · ${group.items.length}`;
+  const grid = document.createElement('div'); grid.className = 'exam-topics';
+  for (const [sourceId,title] of group.items) {
+    const id = `${group.id}-${sourceId}`;
+    const label = document.createElement('label'); label.className = 'exam-topic';
+    const input = document.createElement('input'); input.type = 'checkbox'; input.value = id;
+    const copy = document.createElement('span');
+    const name = document.createElement('strong'); name.textContent = title;
+    const detail = document.createElement('small'); detail.textContent = '3 задания в плане';
+    copy.append(name,detail); label.append(input,copy); grid.append(label);
+    input.onchange = () => {
+      if (input.checked) examSelectedTopics.add(id); else examSelectedTopics.delete(id);
+      updateExamSelection();
+    };
+  }
+  section.append(heading,grid); $('exam-topic-list').append(section);
+}
+function renderExamPlan() {
+  const selected = examTopics.filter(row => examSelectedTopics.has(row.id));
+  $('exam-plan-topics-count').textContent = String(selected.length);
+  $('exam-plan-tasks-count').textContent = String(selected.length * 3);
+  const cardFor = ({title}) => {
+    const card = document.createElement('article'); card.className = 'exam-plan-card';
+    const info = document.createElement('div');
+    const heading = document.createElement('h3'); heading.textContent = title;
+    const progressLabel = document.createElement('p'); progressLabel.textContent = 'Выполнено 0/3 · верных ответов пока нет';
+    const progress = document.createElement('progress'); progress.max = 3; progress.value = 0;
+    progress.setAttribute('aria-label',`Выполнено заданий по теме ${title}: 0 из 3`);
+    info.append(heading,progressLabel,progress);
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'secondary';
+    button.textContent = 'Тренироваться';
+    button.onclick = () => { $('exam-task-topic').textContent = title; showExamStage('task'); };
+    card.append(info,button); return card;
+  };
+  const groups = examTopicGroups.map(group => {
+    const rows = selected.filter(row => row.group === group.id);
+    if (!rows.length) return null;
+    const section = document.createElement(group.id === 'extra' ? 'details' : 'section');
+    section.className = 'exam-plan-group';
+    if (group.id === 'extra') section.open = !selected.some(row => row.group === 'main');
+    const heading = document.createElement(group.id === 'extra' ? 'summary' : 'h2');
+    heading.textContent = `${group.title} · ${rows.length}`;
+    section.append(heading,...rows.map(cardFor));
+    return section;
+  }).filter(Boolean);
+  $('exam-plan-list').replaceChildren(...groups);
+  showExamStage('plan');
+}
+function resetExamPreview() {
+  examSelectedTopics.clear();
+  for (const input of $('exam-topic-list').querySelectorAll('input')) input.checked = false;
+  updateExamSelection();
+  showExamStage('choose');
+}
+$('exam-open').onclick = () => showExamStage('topics');
+$('exam-back-choose').onclick = () => showExamStage('choose');
+$('exam-select-all').onclick = () => {
+  for (const {id} of examTopics) examSelectedTopics.add(id);
+  for (const input of $('exam-topic-list').querySelectorAll('input')) input.checked = true;
+  updateExamSelection(); renderExamPlan();
+};
+$('exam-build-plan').onclick = () => { if (examSelectedTopics.size) renderExamPlan(); };
+$('exam-edit-topics').onclick = () => showExamStage('topics');
+$('exam-back-plan').onclick = () => showExamStage('plan');
+updateExamSelection();
 const types = {issue:'выдана задача', answer:'отправлен ответ', invalid:'ошибка ввода', fail:'сбой сохранения'};
 const prefix = 'math-trainer-v1/';
 const eventPrefix = prefix + 'event/';
@@ -783,7 +993,7 @@ function mayRequestMetrics() {
   return mayReadMetrics() || (!guestMode && remote && document.body.dataset.view === 'metrics' && Boolean(dashboardKey));
 }
 function navigate() {
-  const page = location.hash.slice(1) || document.body.dataset.view || (accountId ? 'practice' : 'home');
+  const page = location.hash.slice(1) || document.body.dataset.view || (accountId ? 'exams' : 'home');
   if (guestMode && (page === 'home' || page === 'login')) setGuestMode(false);
   const signedIn = cloud && Boolean(accountId) && !guestMode;
   const needsSignIn = cloud && !signedIn && !guestMode;
@@ -791,15 +1001,18 @@ function navigate() {
   const showHome = page === 'home' || (needsSignIn && page === 'practice') ||
     (!remote && !cloud && !guestMode && !localDemo && page !== 'login');
   const showAccount = !guestMode && !signedIn && (page === 'login' || (needsSignIn && !showHome));
+  const showExams = page === 'exams' && signedIn;
   const showHistory = page === 'history' && signedIn;
   const remoteMetricsEntry = remote && document.body.dataset.view === 'metrics' && !guestMode;
   const showMetrics = page === 'metrics' && (mayReadMetrics() || remoteMetricsEntry);
   $('home').hidden = !showHome;
   $('account').hidden = !showAccount;
   if (showAccount && !cloud) $('account-status').textContent = 'Для входа открой настроенную сборку dist/index.html.';
-  $('training').hidden = showHome || showAccount || showHistory || showMetrics;
+  $('training').hidden = showHome || showAccount || showExams || showHistory || showMetrics;
+  $('exams').hidden = !showExams;
   $('metrics').hidden = !showMetrics;
   $('history-page').hidden = !showHistory;
+  $('exams-link').hidden = !signedIn || showHome;
   $('history-link').hidden = !signedIn || showHome;
   $('practice-link').hidden = !signedIn || showHome;
   $('nav').hidden = !mayReadMetrics() || showHome;
@@ -811,8 +1024,10 @@ function navigate() {
     'Локальная демоверсия. Попытки сохраняются в этом браузере.' : remote && !showHome ? 'Google Sheets' : '';
   $('nav').textContent = remote && showMetrics ? 'Тренажёр' : 'Метрики';
   $('practice-link').setAttribute('aria-current',$('training').hidden ? 'false' : 'page');
+  $('exams-link').setAttribute('aria-current',showExams ? 'page' : 'false');
   $('history-link').setAttribute('aria-current',showHistory ? 'page' : 'false');
   $('nav').setAttribute('aria-current',showMetrics ? 'page' : 'false');
+  if (showExams) $(examStage === 'choose' ? 'exam-choose-title' : examStage === 'topics' ? 'exam-topics-title' : examStage === 'plan' ? 'exam-plan-title' : 'exam-task-title').focus();
   if (showHistory) {
     $('history-title').focus();
     void loadHistory(true);
@@ -826,6 +1041,7 @@ $('nav').onclick = () => {
   if (mayReadMetrics()) location.hash = remote && !$('metrics').hidden ? 'practice' : 'metrics';
 };
 $('practice-link').onclick = () => { location.hash = 'practice'; };
+$('exams-link').onclick = () => { location.hash = 'exams'; };
 $('history-link').onclick = () => { location.hash = 'history'; };
 function openEntry(page) {
   if (authBusy) return;
@@ -1429,6 +1645,8 @@ function showAccount(user) {
   clearMetrics();
   cloudDiagnostics.clear();
   clearPractice();
+  resetExamPreview();
+  if (id && location.hash === '#login') location.hash = 'exams';
   navigate();
   loadAccountRole();
 }
@@ -1444,6 +1662,7 @@ function setGuestMode(next) {
   clearHistory(); renderHistoryStats(null);
   clearMetrics();
   clearPractice();
+  resetExamPreview();
 }
 let registering = false, authBusy = false, authLoading = false;
 function setAuthMode(createAccount) {
