@@ -168,9 +168,36 @@ details.exam-plan-group:not([open]) .exam-plan-card{display:none}
 .exam-plan-card progress{width:100%;max-width:280px;height:8px;margin-top:10px;accent-color:var(--blue)}
 .exam-plan-card button{white-space:nowrap}
 .exam-placeholder{padding:20px;border:1px dashed #aeb8c7;border-radius:16px;background:var(--panel);color:var(--muted);margin:15px 0 20px}
+.exam-task-text{font-size:20px;line-height:1.55;white-space:pre-wrap}
+.exam-task-feedback{margin:12px 0;padding:12px 15px;border-radius:12px;background:var(--panel)}
+.exam-task-feedback.correct{background:#e8f7ed;color:#14532d}
+.exam-task-feedback.wrong{background:#fff1ef;color:#8b2b1d}
+.exam-task-source{margin:8px 0 16px;font-size:13px;color:var(--muted)}
+.exam-task-source a{color:var(--blue)}
+.exam-task-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.exam-task-actions > button{width:100%;min-width:0;margin:0;white-space:normal}
+#exam-previous-task{grid-area:1/1}
+#exam-next-task{grid-area:1/2}
+#exam-show-solution{grid-area:2/1}
+#exam-back-plan{grid-area:2/2;border-color:var(--line)}
+.exam-task-actions.pending #exam-back-plan{grid-row:1}
+.exam-review-list{display:grid;gap:14px;margin:20px 0}
+.exam-review-card{padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.exam-review-card-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.exam-review-card h2{margin:0;font-size:18px}
+.exam-review-card .exam-task-text{font-size:17px;margin:14px 0}
+.exam-review-status{padding:4px 9px;border-radius:99px;font-size:13px;font-weight:700}
+.exam-review-status.correct{background:#e8f7ed;color:#14532d}
+.exam-review-status.wrong{background:#fff1ef;color:#8b2b1d}
+.exam-review-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 15px}
+.exam-review-answers div{padding:12px;border-radius:12px;background:var(--panel)}
+.exam-review-answers dt{font-size:13px;color:var(--muted)}
+.exam-review-answers dd{margin:4px 0 0;font-weight:700;overflow-wrap:anywhere}
+#exam-task-step .response{width:100%;margin:7px 0 0}
+.exam-plan-card button:disabled{cursor:default}
 .exam-preview-flow{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 0;padding:0;list-style:none;font-size:13px}
 .exam-preview-flow li{padding:6px 9px;border-radius:10px;background:#edf0f6}
-@media(max-width:640px){.exam-grid{grid-template-columns:1fr}.exam-topics{grid-template-columns:1fr}.exam-plan-card{grid-template-columns:1fr}.exam-plan-card button{justify-self:start}.exam-actions .primary{width:100%}}
+@media(max-width:640px){.exam-grid{grid-template-columns:1fr}.exam-topics{grid-template-columns:1fr}.exam-plan-card{grid-template-columns:1fr}.exam-plan-card button{justify-self:start}.exam-actions .primary{width:100%}.exam-review-answers{grid-template-columns:1fr}.exam-task-actions{grid-template-columns:1fr}.exam-task-actions > button{grid-area:auto!important}}
 #history-more{margin-top:15px}
 .report-panel{margin:0 0 24px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 .report-panel .primary{max-width:330px}
@@ -227,12 +254,12 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin:0 16px 20px}
 <main id="exams" hidden>
 <article class="surface"><div class="inner">
 <section id="exam-choose" aria-labelledby="exam-choose-title">
-<span class="exam-eyebrow">Новый раздел · превью</span>
+<span class="exam-eyebrow">Новый раздел · MVP</span>
 <h1 id="exam-choose-title" tabindex="-1">Подготовка к экзамену</h1>
-<p class="exam-lead">Выбери экзамен, отметь темы и посмотри, как будет устроен план подготовки.</p>
-<div class="exam-notice">Сейчас доступно превью маршрута. Задания, проверка ответов и сохранение прогресса появятся после загрузки базы.</div>
+<p class="exam-lead">Выбери экзамен и темы, затем решай задания по очереди.</p>
+<div class="exam-notice">Сейчас доступны все 19 основных тем. Дополнительные задания готовятся. Результаты сохраняются в этом браузере для текущего аккаунта; на другом устройстве они пока не появятся.</div>
 <div class="exam-grid" aria-label="Экзамены">
-<article class="exam-card available"><span class="exam-badge">Превью доступно</span><h2>ЕГЭ · профильная математика</h2><p>Выбор тем и план по три задания на тему.</p><button class="primary" id="exam-open" type="button">Открыть превью</button></article>
+<article class="exam-card available"><span class="exam-badge">MVP доступен</span><h2>ЕГЭ · профильная математика</h2><p>19 основных тем · 57 заданий · прогресс.</p><button class="primary" id="exam-open" type="button">Начать подготовку</button></article>
 <article class="exam-card"><span class="exam-badge">Скоро</span><h2>ЕГЭ · базовая математика</h2><p>Подготовка появится позже.</p><button class="secondary" type="button" disabled>Скоро</button></article>
 <article class="exam-card"><span class="exam-badge">Скоро</span><h2>ОГЭ · математика</h2><p>Подготовка появится позже.</p><button class="secondary" type="button" disabled>Скоро</button></article>
 </div>
@@ -241,34 +268,46 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin:0 16px 20px}
 <span class="exam-eyebrow">ЕГЭ · профильная математика</span>
 <ol class="exam-steps" aria-label="Этапы подготовки"><li>1. Экзамен</li><li aria-current="step">2. Темы</li><li>3. План</li></ol>
 <h1 id="exam-topics-title" tabindex="-1">Какие темы отработать?</h1>
-<p class="exam-lead">Можно выбрать несколько тем или добавить все сразу. В плане каждая тема содержит три задания.</p>
-<div class="exam-notice">Темы перенесены из предоставленного списка ЕГЭ. Подтемы и задания появятся после загрузки базы; пока каждая выбранная тема показывает только превью плана на 3 задания.</div>
+<p class="exam-lead">Выбери нужные темы или добавь все сразу. Для тем с заданиями доступны три примера.</p>
+<div class="exam-notice">Темы перенесены из предоставленного списка ЕГЭ. Для всех основных тем готовы задания. Дополнительные разделы можно добавить в план; тренировка по ним появится позже.</div>
 <div class="exam-toolbar"><h2>Темы для плана</h2><button class="secondary" id="exam-select-all" type="button">Готовиться по всем темам</button></div>
 <div id="exam-topic-list" role="group" aria-label="Темы для подготовки"></div>
 <p class="exam-selection-status" id="exam-selection-status" role="status" aria-live="polite"></p>
 <div class="exam-actions"><button class="primary" id="exam-build-plan" type="button" disabled>Посмотреть план</button><button class="link" id="exam-back-choose" type="button">Назад к экзаменам</button></div>
 </section>
 <section id="exam-plan-step" aria-labelledby="exam-plan-title" hidden>
-<span class="exam-eyebrow">ЕГЭ · профильная математика · превью</span>
+<span class="exam-eyebrow">ЕГЭ · профильная математика · MVP</span>
 <ol class="exam-steps" aria-label="Этапы подготовки"><li>1. Экзамен</li><li>2. Темы</li><li aria-current="step">3. План</li></ol>
 <h1 id="exam-plan-title" tabindex="-1">Твой план подготовки</h1>
-<p class="exam-lead">Начни с любой темы. После загрузки заданий здесь появится прогресс по каждому ответу.</p>
-<div class="exam-plan-summary"><div><strong id="exam-plan-topics-count">0</strong><span>Тем в плане</span></div><div><strong id="exam-plan-tasks-count">0</strong><span>Заданий · пока 0 выполнено</span></div></div>
-<div class="exam-notice">Прогресс 0/3 на карточках ниже показывает будущий формат. В этом превью ответы не проверяются и ничего не сохраняется.</div>
+<p class="exam-lead">Начни с темы, где уже есть задания. Ответы проверяются сразу, разбор открывается по запросу.</p>
+<div class="exam-plan-summary"><div><strong id="exam-plan-topics-count">0</strong><span>Тем в плане</span></div><div><strong id="exam-plan-tasks-count">0</strong><span id="exam-plan-tasks-label">Доступных заданий</span></div></div>
+<div class="exam-notice">Прогресс отражает ответы на три задания в каждой доступной теме. Он хранится только на этом устройстве.</div>
 <div class="exam-plan-list" id="exam-plan-list"></div>
 <button class="secondary" id="exam-edit-topics" type="button">Изменить темы</button>
 </section>
 <section id="exam-task-step" aria-labelledby="exam-task-title" hidden>
-<span class="exam-eyebrow">ЕГЭ · профильная математика · превью</span>
-<div class="training-progress"><div class="progress-label"><strong id="exam-task-position">Задание 1 из 3</strong><span>Выполнено: 0 · Осталось: 3</span></div><progress max="3" value="0" aria-label="Прогресс темы"></progress></div>
+<span class="exam-eyebrow">ЕГЭ · профильная математика · MVP</span>
+<div class="training-progress"><div class="progress-label"><strong id="exam-task-position">Задание 1 из 3</strong><span id="exam-task-counts">Выполнено: 0 · Осталось: 3</span></div><progress id="exam-task-progress" max="3" value="0" aria-label="Прогресс темы"></progress></div>
 <h1 id="exam-task-title" tabindex="-1">Тренировка по теме</h1>
 <div class="context"><span class="tag" id="exam-task-topic" style="--topic:var(--blue)"></span></div>
-<p class="exam-placeholder">Здесь появится условие первого задания из загруженной базы.</p>
-<label for="exam-answer-preview">Ответ</label><input id="exam-answer-preview" class="response" type="text" placeholder="Введите ответ" disabled>
-<div class="exam-actions"><button class="primary" type="button" disabled>Проверить</button><button class="secondary" type="button" disabled>Посмотреть решение</button></div>
-<p class="sm" style="margin-top:12px">После проверки ученик увидит результат. При ошибке объяснение откроется по кнопке «Посмотреть решение».</p>
-<ol class="exam-preview-flow" aria-label="Будущий порядок действий"><li>Ответ</li><li>Проверка</li><li>Решение по запросу</li><li>Следующее задание</li></ol>
-<button class="link back" id="exam-back-plan" type="button">Вернуться к плану</button>
+<p class="exam-task-text" id="exam-task-text"></p>
+<p class="exam-task-source" id="exam-task-source"></p>
+<form id="exam-answer-form" novalidate><label for="exam-answer">Ответ</label><input id="exam-answer" class="response" type="text" inputmode="decimal" autocomplete="off" placeholder="Введите число" aria-describedby="exam-answer-error"><p class="error" id="exam-answer-error" role="alert"></p><button class="primary" id="exam-check" type="submit">Проверить</button></form>
+<p class="exam-task-feedback" id="exam-task-feedback" role="status" aria-live="polite" hidden></p>
+<div class="exam-task-actions pending" id="exam-task-actions">
+<button class="secondary" id="exam-previous-task" type="button" disabled>Предыдущее задание</button>
+<button class="secondary" id="exam-next-task" type="button" hidden>Следующее задание</button>
+<button class="secondary" id="exam-show-solution" type="button" aria-controls="exam-task-solution" aria-expanded="false" hidden>Увидеть правильное решение</button>
+<button class="link" id="exam-back-plan" type="button">Вернуться к плану</button>
+</div>
+<div class="exam-placeholder" id="exam-task-solution" hidden></div>
+</section>
+<section id="exam-review-step" aria-labelledby="exam-review-title" hidden>
+<span class="exam-eyebrow">ЕГЭ · профильная математика · результаты темы</span>
+<h1 id="exam-review-title" tabindex="-1">Ответы по теме</h1>
+<p class="exam-lead" id="exam-review-summary"></p>
+<div class="exam-review-list" id="exam-review-list"></div>
+<button class="secondary" id="exam-review-back" type="button">Вернуться к плану</button>
 </section>
 </div></article>
 </main>
@@ -447,6 +486,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin:0 16px 20px}
 </div></article>
 </main>
 <footer id="mode"></footer>
+<script id="exam-fixture" type="application/json">[{"answer":10,"explanation":"По теореме Пифагора гипотенуза равна √(6² + 8²) = √100 = 10.","id":"E-1-01","source":"author","text":"В прямоугольном треугольнике катеты равны 6 и 8. Найдите гипотенузу.","topicId":"main-1"},{"answer":8,"explanation":"Площадь прямоугольника равна произведению сторон: 48 / 6 = 8.","id":"E-1-02","source":"author","text":"Площадь прямоугольника равна 48, одна сторона равна 6. Найдите другую сторону.","topicId":"main-1"},{"answer":10,"explanation":"Диаметр равен двум радиусам: 2 · 5 = 10.","id":"E-1-03","source":"author","text":"Радиус окружности равен 5. Найдите её диаметр.","topicId":"main-1"},{"answer":6,"explanation":"Абсциссы складываются: 2 + 4 = 6.","id":"E-2-01","source":"author","text":"Даны векторы a = (2; 3) и b = (4; −1). Найдите абсциссу вектора a + b.","topicId":"main-2"},{"answer":5,"explanation":"Длина равна √(3² + 4²) = 5.","id":"E-2-02","source":"author","text":"Вектор a = (3; 4). Найдите его длину.","topicId":"main-2"},{"answer":2,"explanation":"Скалярное произведение равно 2 · 3 + (−1) · 4 = 2.","id":"E-2-03","source":"author","text":"Даны векторы a = (2; −1) и b = (3; 4). Найдите их скалярное произведение.","topicId":"main-2"},{"answer":0.25,"explanation":"В кармане было 4 конфеты, а выпала одна конфета. Поэтому вероятность этого события равна одной четвертой.","id":"E-4-01","source":"excel","sourceUrl":"https://math-ege.sdamgia.ru/problem?id=320208","text":"В кармане у Миши было четыре конфеты — «Грильяж», «Белочка», «Коровка» и «Ласточка», а также ключи от квартиры. Вынимая ключи, Миша случайно выронил из кармана одну конфету. Найдите вероятность того, что потерялась конфета «Грильяж».","topicId":"main-4"},{"answer":0.995,"explanation":"Исправных насосов 1400 − 7 = 1393. Искомая вероятность равна 1393 / 1400 = 0,995.","id":"E-4-02","source":"excel","sourceUrl":"https://math-ege.sdamgia.ru/problem?id=283579","text":"В среднем из 1400 садовых насосов, поступивших в продажу, 7 подтекают. Найдите вероятность того, что один случайно выбранный для контроля насос не подтекает.","topicId":"main-4"},{"answer":0.006,"explanation":"Всего насосов 2982 + 18 = 3000, из них 18 неисправны. Вероятность равна 18 / 3000 = 0,006.","id":"E-4-03","source":"excel","sourceUrl":"https://math-ege.sdamgia.ru/problem?id=282856","text":"При производстве в среднем на каждые 2982 исправных насоса приходится 18 неисправных. Найдите вероятность того, что случайно выбранный насос окажется неисправным.","topicId":"main-4"},{"answer":0.25,"explanation":"Вероятность чётной цифры в каждой позиции равна 0,5. Для двух независимых позиций: 0,5 · 0,5 = 0,25.","id":"E-5-01","source":"excel","sourceUrl":"https://math-ege.sdamgia.ru/problem?id=509352","text":"Какова вероятность того, что случайно выбранный телефонный номер оканчивается двумя чётными цифрами?","topicId":"main-5"},{"answer":0.156,"explanation":"Вероятности независимых побед перемножаются: 0,52 · 0,3 = 0,156.","id":"E-5-02","source":"excel","sourceUrl":"https://math-ege.sdamgia.ru/problem?id=319355","text":"Если шахматист А играет белыми, то выигрывает у шахматиста Б с вероятностью 0,52. Если А играет чёрными, вероятность победы равна 0,3. Они играют две партии и меняют цвет фигур. Найдите вероятность того, что А выиграет оба раза.","topicId":"main-5"},{"answer":0.19,"explanation":"Это противоположные события. Искомая вероятность равна 1 − 0,81 = 0,19.","id":"E-5-03","source":"excel","sourceUrl":"https://math-ege.sdamgia.ru/problem?id=320197","text":"Вероятность того, что температура здорового человека в случайный момент ниже 36,8 °C, равна 0,81. Найдите вероятность того, что температура равна 36,8 °C или выше.","topicId":"main-5"},{"answer":3,"explanation":"Извлекаем кубический корень: x − 1 = 2, откуда x = 3.","id":"E-6-01","source":"excel-completed","text":"Найдите корень уравнения (x − 1)³ = 8.","topicId":"main-6"},{"answer":3,"explanation":"Разложим: (x − 2)(x − 3) = 0. Корни 2 и 3, больший равен 3.","id":"E-6-02","source":"author","text":"Найдите больший корень уравнения x² − 5x + 6 = 0.","topicId":"main-6"},{"answer":5,"explanation":"32 = 2⁵, значит x = 5.","id":"E-6-03","source":"author","text":"Решите уравнение 2ˣ = 32.","topicId":"main-6"},{"answer":3,"explanation":"По свойствам степеней 3² · 3³ / 3⁴ = 3^(2+3−4) = 3.","id":"E-7-01","source":"author","text":"Вычислите (3² · 3³) / 3⁴.","topicId":"main-7"},{"answer":17,"explanation":"√144 = 12 и √25 = 5, сумма равна 17.","id":"E-7-02","source":"author","text":"Вычислите √144 + √25.","topicId":"main-7"},{"answer":3,"explanation":"log₂ 32 = 5, log₂ 4 = 2, разность равна 3.","id":"E-7-03","source":"author","text":"Вычислите log₂ 32 − log₂ 4.","topicId":"main-7"},{"answer":7,"explanation":"f′(x) = 2x + 3. При x = 2 получаем 7.","id":"E-8-01","source":"author","text":"Для функции f(x) = x² + 3x найдите f′(2).","topicId":"main-8"},{"answer":8,"explanation":"Скорость равна производной пути: v(t) = 2t + 2, поэтому v(3) = 8.","id":"E-8-02","source":"author","text":"Тело движется по закону s(t) = t² + 2t. Найдите скорость при t = 3.","topicId":"main-8"},{"answer":15,"explanation":"F(3) = 27/3 + 2 · 3 = 9 + 6 = 15.","id":"E-8-03","source":"author","text":"Найдите значение первообразной F(x) = x³/3 + 2x при x = 3.","topicId":"main-8"},{"answer":400,"explanation":"Скидка равна 500 · 0,2 = 100 рублей. Новая цена 500 − 100 = 400.","id":"E-10-01","source":"author","text":"Книга стоила 500 рублей. Цену снизили на 20%. Сколько рублей стоит книга после скидки?","topicId":"main-10"},{"answer":3,"explanation":"Скорость сближения 12 + 18 = 30 км/ч. Время 90 / 30 = 3 часа.","id":"E-10-02","source":"author","text":"Два велосипедиста едут навстречу друг другу со скоростями 12 и 18 км/ч. Расстояние между ними 90 км. Через сколько часов они встретятся?","topicId":"main-10"},{"answer":2,"explanation":"Вместе насосы наполняют за час 1/6 + 1/3 = 1/2 бака. Весь бак — за 2 часа.","id":"E-10-03","source":"author","text":"Первый насос наполняет бак за 6 часов, второй — за 3 часа. За сколько часов они наполнят бак вместе?","topicId":"main-10"},{"answer":3,"explanation":"На оси Oy x = 0. Тогда y = 2 · 0 + 3 = 3.","id":"E-11-01","source":"author","text":"График функции y = 2x + 3 пересекает ось Oy в точке с какой ординатой?","topicId":"main-11"},{"answer":4,"explanation":"На оси Ox y = 0, поэтому x − 4 = 0 и x = 4.","id":"E-11-02","source":"author","text":"Найдите абсциссу точки пересечения графика y = x − 4 с осью Ox.","topicId":"main-11"},{"answer":1,"explanation":"Квадрат неотрицателен и равен нулю при x = 2, поэтому ордината вершины равна 1.","id":"E-11-03","source":"author","text":"Вершина параболы y = (x − 2)² + 1 имеет какую ординату?","topicId":"main-11"},{"answer":11000,"explanation":"Проценты за год: 10 000 · 0,1 = 1000 рублей. Итого 11 000.","id":"E-16-01","source":"author","text":"В банк положили 10 000 рублей под 10% годовых. Сколько рублей будет на счёте через год без дополнительных операций?","topicId":"main-16"},{"answer":1000,"explanation":"20 000 · 0,05 = 1000 рублей.","id":"E-16-02","source":"author","text":"Вклад 20 000 рублей увеличился за год на 5%. Найдите сумму процентов в рублях.","topicId":"main-16"},{"answer":12100,"explanation":"После первого года 10 000 · 1,1 = 11 000 рублей. После второго года 11 000 · 1,1 = 12 100 рублей.","id":"E-16-03","source":"author","text":"Вклад 10 000 рублей размещён под 10% годовых на два года с ежегодной капитализацией. Сколько рублей будет на счёте через два года?","topicId":"main-16"},{"answer":15,"explanation":"1 + 2 + 3 + 4 + 5 = 15.","id":"E-19-01","source":"author","text":"Найдите сумму первых пяти натуральных чисел.","topicId":"main-19"},{"answer":9,"explanation":"Это числа 10, 20, …, 90. Их девять.","id":"E-19-02","source":"author","text":"Сколько двузначных чисел делится на 10?","topicId":"main-19"},{"answer":12,"explanation":"Общие делители включают 1, 2, 3, 4, 6, 12; наибольший равен 12.","id":"E-19-03","source":"author","text":"Найдите наибольший общий делитель чисел 24 и 36.","topicId":"main-19"},{"answer":27,"explanation":"Объём куба равен кубу ребра: 3³ = 27.","id":"E-3-01","source":"author","text":"Ребро куба равно 3. Найдите его объём.","topicId":"main-3"},{"answer":24,"explanation":"Объём равен произведению трёх измерений: 2 · 3 · 4 = 24.","id":"E-3-02","source":"author","text":"Измерения прямоугольного параллелепипеда равны 2, 3 и 4. Найдите его объём.","topicId":"main-3"},{"answer":12,"explanation":"Объём цилиндра V = πr²h = π · 2² · 3 = 12π. Поэтому V/π = 12.","id":"E-3-03","source":"author","text":"Радиус основания цилиндра равен 2, высота равна 3. Найдите объём цилиндра, делённый на π.","topicId":"main-3"},{"answer":17,"explanation":"Подставляем t = 3: s = 5 · 3 + 2 = 17 м.","id":"E-9-01","source":"author","text":"Путь тела в метрах задаётся формулой s = 5t + 2, где t — время в секундах. Найдите s при t = 3.","topicId":"main-9"},{"answer":20,"explanation":"Для перевода из км/ч в м/с делим на 3,6: 72 / 3,6 = 20.","id":"E-9-02","source":"author","text":"Скорость автомобиля равна 72 км/ч. Сколько это метров в секунду?","topicId":"main-9"},{"answer":10,"explanation":"m = 2,5 · 4 = 10 кг.","id":"E-9-03","source":"author","text":"Масса тела вычисляется по формуле m = ρV. Найдите массу, если плотность ρ = 2,5 кг/л, а объём V = 4 л.","topicId":"main-9"},{"answer":7,"explanation":"Квадрат неотрицателен, поэтому −(x − 2)² ≤ 0. Максимум достигается при x = 2 и равен 7.","id":"E-12-01","source":"author","text":"Найдите наибольшее значение функции f(x) = −(x − 2)² + 7 на всей числовой прямой.","topicId":"main-12"},{"answer":1,"explanation":"Выделяем квадрат: f(x) = (x − 3)² + 1. Минимум равен 1.","id":"E-12-02","source":"author","text":"Найдите наименьшее значение функции f(x) = x² − 6x + 10 на всей числовой прямой.","topicId":"main-12"},{"answer":25,"explanation":"Если стороны a и b, то a + b = 10. При фиксированной сумме произведение ab максимально при a = b = 5. Площадь равна 25.","id":"E-12-03","source":"author","text":"Периметр прямоугольника равен 20. Найдите наибольшую возможную площадь.","topicId":"main-12"},{"answer":9,"explanation":"x − 1 = 2³ = 8, откуда x = 9. Условие x > 1 выполнено.","id":"E-13-01","source":"author","text":"Решите уравнение log₂(x − 1) = 3.","topicId":"main-13"},{"answer":3,"explanation":"x² = 9, поэтому x = −3 или x = 3. Положительный корень — 3.","id":"E-13-02","source":"author","text":"Найдите положительный корень уравнения x² − 9 = 0.","topicId":"main-13"},{"answer":90,"explanation":"На указанном отрезке синус равен 1 только при x = 90°.","id":"E-13-03","source":"author","text":"Найдите решение уравнения sin x = 1 на отрезке от 0° до 180°. Ответ укажите в градусах.","topicId":"main-13"},{"answer":32,"explanation":"Диагональ грани d удовлетворяет d² = 4² + 4² = 32.","id":"E-14-01","source":"author","text":"Ребро куба равно 4. Найдите квадрат длины диагонали его грани.","topicId":"main-14"},{"answer":27,"explanation":"Для пространственной диагонали d² = 3² + 3² + 3² = 27.","id":"E-14-02","source":"author","text":"Ребро куба равно 3. Найдите квадрат длины пространственной диагонали куба.","topicId":"main-14"},{"answer":13,"explanation":"По трёхмерной теореме Пифагора d = √(3² + 4² + 12²) = √169 = 13.","id":"E-14-03","source":"author","text":"Измерения прямоугольного параллелепипеда равны 3, 4 и 12. Найдите длину пространственной диагонали.","topicId":"main-14"},{"answer":5,"explanation":"2x > 8, поэтому x > 4. Наименьшее целое решение — 5.","id":"E-15-01","source":"author","text":"Найдите наименьшее целое число x, удовлетворяющее неравенству 2x − 3 > 5.","topicId":"main-15"},{"answer":3,"explanation":"−4 \u003c x \u003c 4. Наибольшее целое число в этом интервале — 3.","id":"E-15-02","source":"author","text":"Найдите наибольшее целое число x, удовлетворяющее неравенству x² \u003c 16.","topicId":"main-15"},{"answer":5,"explanation":"Подходят −2, −1, 0, 1 и 2. Всего пять чисел.","id":"E-15-03","source":"author","text":"Сколько целых чисел x удовлетворяет неравенству −2 ≤ x \u003c 3?","topicId":"main-15"},{"answer":16,"explanation":"Периметр равен сумме сторон: 5 + 5 + 6 = 16.","id":"E-17-01","source":"author","text":"Стороны равнобедренного треугольника равны 5, 5 и 6. Найдите его периметр.","topicId":"main-17"},{"answer":6.5,"explanation":"Гипотенуза равна √(5² + 12²) = 13. В прямоугольном треугольнике радиус описанной окружности равен половине гипотенузы: 13/2 = 6,5.","id":"E-17-02","source":"author","text":"Катеты прямоугольного треугольника равны 5 и 12. Найдите радиус описанной окружности.","topicId":"main-17"},{"answer":32,"explanation":"Площадь трапеции равна (6 + 10) · 4 / 2 = 32.","id":"E-17-03","source":"author","text":"Основания трапеции равны 6 и 10, высота равна 4. Найдите её площадь.","topicId":"main-17"},{"answer":2,"explanation":"При a = 2 левая часть равна нулю для любого x, а правая равна 4. Равенство невозможно.","id":"E-18-01","source":"author","text":"При каком значении параметра a уравнение (a − 2)x = 4 не имеет решений?","topicId":"main-18"},{"answer":4,"explanation":"Ровно один корень при нулевом дискриминанте: D = 16 − 4a = 0, значит a = 4.","id":"E-18-02","source":"author","text":"При каком значении параметра a уравнение x² − 4x + a = 0 имеет ровно один действительный корень?","topicId":"main-18"},{"answer":-6,"explanation":"Подставляем x = 3: 9 + 3a + 9 = 0. Тогда 3a = −18 и a = −6.","id":"E-18-03","source":"author","text":"При каком значении параметра a число 3 является корнем уравнения x² + ax + 9 = 0?","topicId":"main-18"}]</script>
 <script id="guest-fixture" type="application/json">[{"id":"G-TR-01","topic":"тригонометрия","level":"простая","text":"Найдите cos 0°.","answer":1,"explanation":"На единичной окружности точка с углом 0° имеет координаты (1; 0). Косинус равен первой координате, поэтому ответ 1."},{"id":"G-TR-02","topic":"тригонометрия","level":"средняя","text":"Известно, что sin α = 0,6. Найдите cos² α.","answer":0.64,"explanation":"По тождеству sin² α + cos² α = 1 получаем cos² α = 1 − 0,6² = 1 − 0,36 = 0,64."},{"id":"G-TR-03","topic":"тригонометрия","level":"сложная","text":"Сколько решений уравнения cos(2x) = 0 на промежутке 0° ≤ x \u003c 360°?","answer":4,"explanation":"Обозначим t = 2x. На промежутке от 0° включительно до 720° косинус равен нулю при t = 90°, 270°, 450° и 630°. Каждому из этих значений соответствует одно x."},{"id":"G-LG-01","topic":"логарифмы","level":"простая","text":"Вычислите log₂ 16.","answer":4,"explanation":"Логарифм показывает, в какую степень надо возвести 2, чтобы получить 16. Поскольку 2⁴ = 16, ответ 4."},{"id":"G-LG-02","topic":"логарифмы","level":"средняя","text":"Решите уравнение log₃(x + 2) = 2.","answer":7,"explanation":"Из определения логарифма x + 2 = 3² = 9, поэтому x = 7. При этом x + 2 > 0, как требует область определения."},{"id":"G-LG-03","topic":"логарифмы","level":"сложная","text":"Найдите сумму решений уравнения (log₂ x)² − 3·log₂ x + 2 = 0.","answer":6,"explanation":"Пусть t = log₂ x. Тогда (t − 1)(t − 2) = 0, откуда t = 1 или t = 2. Решения x = 2 и x = 4 положительны. Их сумма равна 6."},{"id":"G-TX-01","topic":"текстовые задачи","level":"простая","text":"Альбом стоил 300 рублей. Цену снизили на 20%. Сколько рублей стоит альбом?","answer":240,"explanation":"Скидка равна 300 · 0,20 = 60 рублей. Новая цена равна 300 − 60 = 240 рублей."},{"id":"G-TX-02","topic":"текстовые задачи","level":"средняя","text":"Два велосипедиста выехали одновременно навстречу друг другу. Между ними 90 км, их скорости 12 и 18 км/ч. Через сколько часов они встретятся?","answer":3,"explanation":"За один час они сближаются на 12 + 18 = 30 км. Время встречи равно 90 / 30 = 3 часа."},{"id":"G-TX-03","topic":"текстовые задачи","level":"сложная","text":"Два насоса вместе наполняют бак за 4 часа. Первый насос в одиночку наполняет его за 6 часов. За сколько часов наполнит бак второй насос?","answer":12,"explanation":"Вместе насосы наполняют 1/4 бака за час. Второй насос наполняет 1/4 − 1/6 = 1/12 бака за час. На весь бак потребуется 12 часов."},{"id":"G-TR-04","topic":"тригонометрия","level":"простая","text":"Найдите sin 90°.","answer":1,"explanation":"На единичной окружности точка с углом 90° имеет координаты (0; 1). Синус равен второй координате, поэтому ответ 1."},{"id":"G-TR-05","topic":"тригонометрия","level":"средняя","text":"Известно, что cos α = 0,5. Найдите sin² α.","answer":0.75,"explanation":"По тождеству sin² α + cos² α = 1 получаем sin² α = 1 − 0,5² = 1 − 0,25 = 0,75."},{"id":"G-TR-06","topic":"тригонометрия","level":"сложная","text":"Сколько решений уравнения sin(3x) = 0 на промежутке 0° ≤ x \u003c 360°?","answer":6,"explanation":"Обозначим t = 3x. Тогда 0° ≤ t \u003c 1080°. Синус равен нулю через каждые 180°. На этом промежутке подходят 0°, 180°, 360°, 540°, 720° и 900°. Каждому значению t соответствует одно x."},{"id":"G-LG-04","topic":"логарифмы","level":"простая","text":"Вычислите log₃ 81.","answer":4,"explanation":"Поскольку 3⁴ = 81, логарифм числа 81 по основанию 3 равен 4."},{"id":"G-LG-05","topic":"логарифмы","level":"средняя","text":"Решите уравнение log₄(x − 1) = 2.","answer":17,"explanation":"Из определения логарифма x − 1 = 4² = 16, поэтому x = 17. Аргумент логарифма положителен."},{"id":"G-LG-06","topic":"логарифмы","level":"сложная","text":"Найдите произведение решений уравнения (log₂ x)² − 4·log₂ x + 3 = 0.","answer":16,"explanation":"Пусть t = log₂ x. Тогда (t − 1)(t − 3) = 0, откуда t = 1 или t = 3. Значит, x = 2 или x = 8. Их произведение равно 16."},{"id":"G-TX-04","topic":"текстовые задачи","level":"простая","text":"Блокнот стоил 120 рублей. Цену повысили на 25%. Сколько рублей стоит блокнот после повышения?","answer":150,"explanation":"Повышение составляет 120 · 0,25 = 30 рублей. Новая цена равна 120 + 30 = 150 рублей."},{"id":"G-TX-05","topic":"текстовые задачи","level":"средняя","text":"Два велосипедиста одновременно выехали навстречу друг другу. Расстояние между ними 84 км, скорости 11 и 10 км/ч. Через сколько часов они встретятся?","answer":4,"explanation":"Скорость сближения равна 11 + 10 = 21 км/ч. Время встречи равно 84 / 21 = 4 часа."},{"id":"G-TX-06","topic":"текстовые задачи","level":"сложная","text":"Два насоса вместе наполняют бак за 3 часа. Первый насос в одиночку наполняет его за 5 часов. За сколько часов наполнит бак второй насос?","answer":7.5,"explanation":"Вместе насосы наполняют 1/3 бака за час. Второй насос наполняет 1/3 − 1/5 = 2/15 бака за час. На весь бак ему потребуется 15/2 = 7,5 часа."}]</script>
 <script id="supabase-config" type="application/json">{"url": "https://cphfaofvvothakoctjrg.supabase.co", "publishableKey": "sb_publishable_I2zi6XJ6guGY26nNMPThQw_pR-hvPhL"}</script>
 <script id="fixture" type="application/json">null</script>
@@ -494,19 +534,52 @@ const examTopicGroups = [
 ];
 const examTopics = examTopicGroups.flatMap(group => group.items.map(([id,title]) =>
   ({id:`${group.id}-${id}`,title,group:group.id})));
-// Превью экзамена не использует банк заданий и не сохраняет выбранные темы.
+const examBank = JSON.parse($('exam-fixture').textContent);
+const examTasksByTopic = new Map(examTopics.map(topic => [topic.id,examBank.filter(task => task.topicId === topic.id)]));
 let examStage = 'choose';
 const examSelectedTopics = new Set();
+let examActiveTopic = null, examTaskIndex = 0;
+const examDrafts = new Map();
+const examProgressPrefix = 'math-trainer-exam-v1/';
+const examSelectionPrefix = 'math-trainer-exam-selection-v1/';
+const examMemory = new Map();
+function saveExamSelection() {
+  if (!accountId) return;
+  try { localStorage.setItem(examSelectionPrefix + accountId,JSON.stringify([...examSelectedTopics])); } catch {}
+}
+function restoreExamSelection() {
+  if (!accountId) return;
+  try {
+    const saved = JSON.parse(localStorage.getItem(examSelectionPrefix + accountId) || '[]');
+    if (!Array.isArray(saved)) return;
+    for (const id of saved) if (examTopics.some(topic => topic.id === id)) examSelectedTopics.add(id);
+  } catch {}
+  for (const input of $('exam-topic-list').querySelectorAll('input')) input.checked = examSelectedTopics.has(input.value);
+}
+function examProgress() {
+  const key = examProgressPrefix + accountId;
+  if (examMemory.has(key)) return examMemory.get(key);
+  let value = {};
+  try { value = JSON.parse(localStorage.getItem(key) || '{}'); } catch { value = {}; }
+  if (!value || Array.isArray(value) || typeof value !== 'object') value = {};
+  examMemory.set(key,value);
+  return value;
+}
+function saveExamProgress() {
+  try { localStorage.setItem(examProgressPrefix + accountId,JSON.stringify(examProgress())); }
+  catch { $('exam-task-feedback').textContent += ' Прогресс не удалось сохранить в браузере.'; }
+}
 function showExamStage(stage) {
   examStage = stage;
-  const ids = {choose:'exam-choose',topics:'exam-topics-step',plan:'exam-plan-step',task:'exam-task-step'};
+  const ids = {choose:'exam-choose',topics:'exam-topics-step',plan:'exam-plan-step',task:'exam-task-step',review:'exam-review-step'};
   for (const [name,id] of Object.entries(ids)) $(id).hidden = name !== stage;
   const heading = $(ids[stage]).querySelector('h1');
   if (!$('exams').hidden && heading) heading.focus();
 }
 function updateExamSelection() {
   const count = examSelectedTopics.size;
-  $('exam-selection-status').textContent = count ? `Выбрано тем: ${count} · заданий в плане: ${count * 3}` : 'Выбери хотя бы одну тему.';
+  const available = [...examSelectedTopics].reduce((sum,id) => sum + (examTasksByTopic.get(id)?.length || 0),0);
+  $('exam-selection-status').textContent = count ? `Выбрано тем: ${count} · доступно заданий: ${available}` : 'Выбери хотя бы одну тему.';
   $('exam-build-plan').disabled = count === 0;
 }
 for (const group of examTopicGroups) {
@@ -521,11 +594,11 @@ for (const group of examTopicGroups) {
     const input = document.createElement('input'); input.type = 'checkbox'; input.value = id;
     const copy = document.createElement('span');
     const name = document.createElement('strong'); name.textContent = title;
-    const detail = document.createElement('small'); detail.textContent = '3 задания в плане';
+    const detail = document.createElement('small'); detail.textContent = examTasksByTopic.get(id)?.length === 3 ? '3 задания доступны' : 'Задания готовятся';
     copy.append(name,detail); label.append(input,copy); grid.append(label);
     input.onchange = () => {
       if (input.checked) examSelectedTopics.add(id); else examSelectedTopics.delete(id);
-      updateExamSelection();
+      updateExamSelection(); saveExamSelection();
     };
   }
   section.append(heading,grid); $('exam-topic-list').append(section);
@@ -533,18 +606,30 @@ for (const group of examTopicGroups) {
 function renderExamPlan() {
   const selected = examTopics.filter(row => examSelectedTopics.has(row.id));
   $('exam-plan-topics-count').textContent = String(selected.length);
-  $('exam-plan-tasks-count').textContent = String(selected.length * 3);
-  const cardFor = ({title}) => {
+  const availableCount = selected.reduce((sum,row) => sum + (examTasksByTopic.get(row.id)?.length || 0),0);
+  const answeredCount = selected.reduce((sum,row) => sum + Object.keys(examProgress()[row.id] || {}).length,0);
+  $('exam-plan-tasks-count').textContent = String(availableCount);
+  $('exam-plan-tasks-label').textContent = `Доступных заданий · выполнено ${answeredCount}`;
+  const cardFor = ({id,title}) => {
+    const tasks = examTasksByTopic.get(id) || [];
+    const answers = examProgress()[id] || {};
+    const done = tasks.filter(task => answers[task.id]).length;
+    const correct = tasks.filter(task => answers[task.id]?.correct).length;
     const card = document.createElement('article'); card.className = 'exam-plan-card';
     const info = document.createElement('div');
     const heading = document.createElement('h3'); heading.textContent = title;
-    const progressLabel = document.createElement('p'); progressLabel.textContent = 'Выполнено 0/3 · верных ответов пока нет';
-    const progress = document.createElement('progress'); progress.max = 3; progress.value = 0;
-    progress.setAttribute('aria-label',`Выполнено заданий по теме ${title}: 0 из 3`);
-    info.append(heading,progressLabel,progress);
+    const progressLabel = document.createElement('p');
+    progressLabel.textContent = tasks.length ? `Выполнено ${done}/${tasks.length} · верно ${correct}` : 'Задания готовятся';
+    info.append(heading,progressLabel);
+    if (tasks.length) {
+      const progress = document.createElement('progress'); progress.max = tasks.length; progress.value = done;
+      progress.setAttribute('aria-label',`Выполнено заданий по теме ${title}: ${done} из ${tasks.length}`);
+      info.append(progress);
+    }
     const button = document.createElement('button'); button.type = 'button'; button.className = 'secondary';
-    button.textContent = 'Тренироваться';
-    button.onclick = () => { $('exam-task-topic').textContent = title; showExamStage('task'); };
+    button.textContent = tasks.length ? (done === tasks.length ? 'Посмотреть ответы' : 'Тренироваться') : 'Скоро';
+    button.disabled = !tasks.length;
+    button.onclick = () => done === tasks.length ? renderExamReview(id) : startExamTopic(id);
     card.append(info,button); return card;
   };
   const groups = examTopicGroups.map(group => {
@@ -561,9 +646,161 @@ function renderExamPlan() {
   $('exam-plan-list').replaceChildren(...groups);
   showExamStage('plan');
 }
+function startExamTopic(id) {
+  examActiveTopic = examTopics.find(topic => topic.id === id);
+  if (!examActiveTopic || !examTasksByTopic.get(id)?.length) return;
+  const answers = examProgress()[id] || {};
+  const firstUnanswered = examTasksByTopic.get(id).findIndex(task => !answers[task.id]);
+  examTaskIndex = firstUnanswered < 0 ? 0 : firstUnanswered;
+  renderExamTask();
+  showExamStage('task');
+}
+function renderExamReview(id) {
+  const topic = examTopics.find(row => row.id === id);
+  const tasks = examTasksByTopic.get(id) || [];
+  const answers = examProgress()[id] || {};
+  if (!topic || !tasks.length || tasks.some(task => !answers[task.id])) { startExamTopic(id); return; }
+  const correctCount = tasks.filter(task => answers[task.id].correct).length;
+  $('exam-review-title').textContent = `Ответы по теме: ${topic.title}`;
+  $('exam-review-summary').textContent = `Решено ${tasks.length} из ${tasks.length} · верно ${correctCount}. Ниже можно посмотреть каждый ответ и открыть разбор.`;
+  const cards = tasks.map((task,index) => {
+    const saved = answers[task.id];
+    const card = document.createElement('article'); card.className = 'exam-review-card';
+    const header = document.createElement('div'); header.className = 'exam-review-card-header';
+    const heading = document.createElement('h2'); heading.textContent = `Задание ${index + 1}`;
+    const status = document.createElement('span'); status.className = `exam-review-status ${saved.correct ? 'correct' : 'wrong'}`;
+    status.textContent = saved.correct ? 'Верно' : 'Ошибка';
+    header.append(heading,status);
+    const question = document.createElement('p'); question.className = 'exam-task-text'; question.textContent = task.text;
+    const answersList = document.createElement('dl'); answersList.className = 'exam-review-answers';
+    for (const [label,value] of [['Ваш ответ',saved.raw],['Верный ответ',String(task.answer).replace('.',',')]]) {
+      const pair = document.createElement('div');
+      const name = document.createElement('dt'); name.textContent = label;
+      const answer = document.createElement('dd'); answer.textContent = value;
+      pair.append(name,answer); answersList.append(pair);
+    }
+    const solution = document.createElement('div'); solution.className = 'exam-placeholder';
+    solution.id = `exam-review-solution-${index}`; solution.textContent = task.explanation; solution.hidden = true;
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'secondary';
+    button.textContent = 'Увидеть верное решение';
+    button.setAttribute('aria-label',`Увидеть верное решение задания ${index + 1}`);
+    button.setAttribute('aria-controls',solution.id);
+    button.setAttribute('aria-expanded','false');
+    button.onclick = () => {
+      solution.hidden = !solution.hidden;
+      button.textContent = solution.hidden ? 'Увидеть верное решение' : 'Скрыть решение';
+      button.setAttribute('aria-label',`${solution.hidden ? 'Увидеть верное решение' : 'Скрыть решение'} задания ${index + 1}`);
+      button.setAttribute('aria-expanded',String(!solution.hidden));
+    };
+    card.append(header,question,answersList,button,solution);
+    return card;
+  });
+  $('exam-review-list').replaceChildren(...cards);
+  showExamStage('review');
+}
+function renderExamTask() {
+  const tasks = examTasksByTopic.get(examActiveTopic.id);
+  const current = tasks[examTaskIndex];
+  const answers = examProgress()[examActiveTopic.id] || {};
+  const saved = answers[current.id];
+  const done = tasks.filter(task => answers[task.id]).length;
+  $('exam-task-title').textContent = examActiveTopic.title;
+  $('exam-task-topic').textContent = examActiveTopic.title;
+  $('exam-task-position').textContent = `Задание ${examTaskIndex + 1} из ${tasks.length}`;
+  $('exam-task-counts').textContent = `Выполнено: ${done} · Осталось: ${tasks.length - done}`;
+  $('exam-task-progress').max = tasks.length;
+  $('exam-task-progress').value = done;
+  $('exam-task-text').textContent = current.text;
+  const source = $('exam-task-source');
+  source.replaceChildren();
+  if (current.sourceUrl) {
+    source.append('Источник: предоставленный Excel · ');
+    const link = document.createElement('a'); link.href = current.sourceUrl; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Открыть задачу в банке';
+    source.append(link);
+  } else source.textContent = current.source === 'author' ? 'Авторский пример для MVP' : 'Пример из предоставленного Excel';
+  $('exam-answer').value = saved?.raw || examDrafts.get(current.id) || '';
+  $('exam-answer').readOnly = Boolean(saved);
+  $('exam-answer-error').textContent = '';
+  $('exam-answer').setAttribute('aria-invalid','false');
+  $('exam-answer-form').hidden = Boolean(saved);
+  $('exam-task-actions').classList.toggle('pending',!saved);
+  $('exam-next-task').hidden = !saved;
+  $('exam-task-feedback').hidden = !saved;
+  $('exam-task-solution').hidden = true;
+  if (saved) paintExamResult(saved.correct,current.answer);
+  $('exam-next-task').textContent = examTaskIndex + 1 === tasks.length ? 'Посмотреть ответы' : 'Следующее задание';
+  $('exam-show-solution').textContent = 'Увидеть правильное решение';
+  $('exam-show-solution').setAttribute('aria-expanded','false');
+  $('exam-show-solution').hidden = !saved;
+  $('exam-previous-task').disabled = examTaskIndex === 0;
+}
+function paintExamResult(correct,answer) {
+  const feedback = $('exam-task-feedback');
+  feedback.className = `exam-task-feedback ${correct ? 'correct' : 'wrong'}`;
+  feedback.textContent = correct ? 'Верно!' : 'Пока неверно. Ответ и разбор можно открыть по кнопке.';
+  feedback.hidden = false;
+  $('exam-show-solution').className = correct ? 'secondary' : 'primary';
+  $('exam-next-task').className = correct ? 'primary' : 'secondary';
+}
+$('exam-answer-form').onsubmit = event => {
+  event.preventDefault();
+  if (!examActiveTopic || !accountId) return;
+  const current = examTasksByTopic.get(examActiveTopic.id)[examTaskIndex];
+  if (examProgress()[examActiveTopic.id]?.[current.id]) return;
+  const raw = $('exam-answer').value.trim();
+  const value = numeric(raw);
+  if (value === null) {
+    $('exam-answer-error').textContent = 'Введите число, например 0,25 или 3.';
+    $('exam-answer').setAttribute('aria-invalid','true');
+    return;
+  }
+  const correct = Math.abs(value - current.answer) <= 1e-9;
+  const progress = examProgress();
+  if (!progress[examActiveTopic.id]) progress[examActiveTopic.id] = {};
+  progress[examActiveTopic.id][current.id] = {raw,correct};
+  examDrafts.delete(current.id);
+  $('exam-answer-form').hidden = true;
+  $('exam-task-actions').classList.remove('pending');
+  $('exam-next-task').hidden = false;
+  $('exam-show-solution').hidden = false;
+  paintExamResult(correct,current.answer);
+  const tasks = examTasksByTopic.get(examActiveTopic.id);
+  const done = tasks.filter(task => progress[examActiveTopic.id][task.id]).length;
+  $('exam-task-counts').textContent = `Выполнено: ${done} · Осталось: ${tasks.length - done}`;
+  $('exam-task-progress').value = done;
+  saveExamProgress();
+};
+$('exam-answer').oninput = () => {
+  $('exam-answer-error').textContent = '';
+  $('exam-answer').setAttribute('aria-invalid','false');
+  if (examActiveTopic) examDrafts.set(examTasksByTopic.get(examActiveTopic.id)[examTaskIndex].id,$('exam-answer').value);
+};
+$('exam-show-solution').onclick = () => {
+  const current = examTasksByTopic.get(examActiveTopic.id)[examTaskIndex];
+  const panel = $('exam-task-solution');
+  panel.textContent = `Правильный ответ: ${String(current.answer).replace('.',',')}. ${current.explanation}`;
+  panel.hidden = !panel.hidden;
+  $('exam-show-solution').textContent = panel.hidden ? 'Увидеть правильное решение' : 'Скрыть решение';
+  $('exam-show-solution').setAttribute('aria-expanded',String(!panel.hidden));
+};
+$('exam-next-task').onclick = () => {
+  if (examTaskIndex + 1 === examTasksByTopic.get(examActiveTopic.id).length) { renderExamReview(examActiveTopic.id); return; }
+  examTaskIndex++;
+  renderExamTask();
+  $('exam-task-title').focus();
+};
+$('exam-previous-task').onclick = () => {
+  if (!examActiveTopic || examTaskIndex === 0) return;
+  examTaskIndex--;
+  renderExamTask();
+  $('exam-task-title').focus();
+};
 function resetExamPreview() {
   examSelectedTopics.clear();
+  examActiveTopic = null;
+  examDrafts.clear();
   for (const input of $('exam-topic-list').querySelectorAll('input')) input.checked = false;
+  restoreExamSelection();
   updateExamSelection();
   showExamStage('choose');
 }
@@ -572,11 +809,12 @@ $('exam-back-choose').onclick = () => showExamStage('choose');
 $('exam-select-all').onclick = () => {
   for (const {id} of examTopics) examSelectedTopics.add(id);
   for (const input of $('exam-topic-list').querySelectorAll('input')) input.checked = true;
-  updateExamSelection(); renderExamPlan();
+  updateExamSelection(); saveExamSelection(); renderExamPlan();
 };
 $('exam-build-plan').onclick = () => { if (examSelectedTopics.size) renderExamPlan(); };
 $('exam-edit-topics').onclick = () => showExamStage('topics');
-$('exam-back-plan').onclick = () => showExamStage('plan');
+$('exam-back-plan').onclick = renderExamPlan;
+$('exam-review-back').onclick = renderExamPlan;
 updateExamSelection();
 const types = {issue:'выдана задача', answer:'отправлен ответ', invalid:'ошибка ввода', fail:'сбой сохранения'};
 const prefix = 'math-trainer-v1/';
@@ -1027,7 +1265,7 @@ function navigate() {
   $('exams-link').setAttribute('aria-current',showExams ? 'page' : 'false');
   $('history-link').setAttribute('aria-current',showHistory ? 'page' : 'false');
   $('nav').setAttribute('aria-current',showMetrics ? 'page' : 'false');
-  if (showExams) $(examStage === 'choose' ? 'exam-choose-title' : examStage === 'topics' ? 'exam-topics-title' : examStage === 'plan' ? 'exam-plan-title' : 'exam-task-title').focus();
+  if (showExams) $({choose:'exam-choose-title',topics:'exam-topics-title',plan:'exam-plan-title',task:'exam-task-title',review:'exam-review-title'}[examStage]).focus();
   if (showHistory) {
     $('history-title').focus();
     void loadHistory(true);
