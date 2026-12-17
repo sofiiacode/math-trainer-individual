@@ -198,6 +198,24 @@ details.exam-plan-group:not([open]) .exam-plan-card{display:none}
 .exam-preview-flow{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 0;padding:0;list-style:none;font-size:13px}
 .exam-preview-flow li{padding:6px 9px;border-radius:10px;background:#edf0f6}
 @media(max-width:640px){.exam-grid{grid-template-columns:1fr}.exam-topics{grid-template-columns:1fr}.exam-plan-card{grid-template-columns:1fr}.exam-plan-card button{justify-self:start}.exam-actions .primary{width:100%}.exam-review-answers{grid-template-columns:1fr}.exam-task-actions{grid-template-columns:1fr}.exam-task-actions > button{grid-area:auto!important}}
+#reminders{width:min(100% - 32px,760px)}
+.vk-card{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px}
+.vk-card h2{margin:0 0 8px}
+.vk-card.off{opacity:.55}
+.vk-state{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-weight:650}
+.vk-dot{width:10px;height:10px;border-radius:50%;background:#aeb8c7;flex:none}
+.vk-state.on .vk-dot{background:var(--ok)}
+.vk-days{display:flex;flex-wrap:wrap;gap:6px}
+.vk-days label{display:flex;align-items:center;justify-content:center;min-width:48px;min-height:44px;margin:0;border:1px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer}
+.vk-days input{position:absolute;opacity:0;pointer-events:none}
+.vk-days label:has(input:checked){border-color:var(--blue);background:#f7f9ff;color:var(--blue)}
+.vk-days label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+#vk-time{min-height:44px;padding:8px 10px;border:1px solid #aeb8c7;border-radius:12px;background:#fff;color:var(--ink);margin-bottom:12px}
+.vk-check{display:flex;gap:9px;align-items:center;font-weight:450;margin:8px 0}
+.vk-check input{width:18px;height:18px;accent-color:var(--blue)}
+.vk-code{display:inline-block;font:700 20px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.12em;padding:6px 10px;border-radius:10px;background:var(--panel)}
+.vk-open{display:inline-block;margin:10px 0 4px;color:var(--blue);font-weight:650}
+.vk-preview{white-space:pre-line;font-size:14px;padding:12px 14px;border-radius:12px;background:var(--panel);margin:10px 0 0}
 #history-more{margin-top:15px}
 .report-panel{margin:0 0 24px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 .report-panel .primary{max-width:330px}
@@ -234,6 +252,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin:0 16px 20px}
 <button class="link" id="practice-link" type="button" hidden>Тренировка</button>
 <button class="link" id="exams-link" type="button" hidden>Подготовка к экзамену</button>
 <button class="link" id="history-link" type="button" hidden>Моя история</button>
+<button class="link" id="reminders-link" type="button" hidden>Напоминания</button>
 <button class="link" id="nav" type="button" hidden>Метрики</button>
 <button class="link" id="logout" type="button" hidden>Выйти</button>
 <button class="link" id="guest-login" type="button" hidden>Войти</button>
@@ -459,6 +478,43 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin:0 16px 20px}
 <thead><tr><th>Время (UTC)</th><th>ID события</th><th>Задача</th><th>Событие</th><th>Ответ</th><th>Результат</th><th>Сессия</th></tr></thead>
 <tbody id="rows"></tbody></table></div>
 </details>
+</div></article>
+</main>
+<main id="reminders" hidden>
+<article class="surface"><div class="inner">
+<span class="exam-eyebrow">Интеграция · ВКонтакте</span>
+<h1 id="reminders-title" tabindex="-1">Напоминания во ВКонтакте</h1>
+<p class="exam-lead">Бот сообщества напишет тебе в выбранные дни и время, если сегодня ещё не было ни одной задачи, и подскажет тему, которую стоит повторить.</p>
+<section class="vk-card" aria-labelledby="vk-link-title">
+<h2 id="vk-link-title">1. Подключи ВКонтакте</h2>
+<p class="vk-state" id="vk-state"><span class="vk-dot" aria-hidden="true"></span><span id="vk-state-text">Проверяем подключение…</span></p>
+<div id="vk-code-box" hidden>
+<p class="sm">Открой чат с ботом и нажми «Начать». Если чат не открылся, отправь боту этот код:</p>
+<p><span class="vk-code" id="vk-code"></span></p>
+<a class="vk-open" id="vk-open" href="#" target="_blank" rel="noopener noreferrer">Открыть чат с ботом ВКонтакте →</a>
+<p class="sm" id="vk-code-ttl"></p>
+</div>
+<div class="exam-actions">
+<button class="primary" id="vk-connect" type="button">Подключить ВКонтакте</button>
+<button class="secondary" id="vk-check" type="button" hidden>Проверить подключение</button>
+<button class="link" id="vk-unlink" type="button" hidden>Отключить</button>
+</div>
+</section>
+<section class="vk-card" id="vk-settings" aria-labelledby="vk-settings-title">
+<h2 id="vk-settings-title">2. Когда напоминать</h2>
+<fieldset class="group"><legend>Дни недели</legend><div class="vk-days" id="vk-days"></div></fieldset>
+<label for="vk-time">Время</label>
+<select id="vk-time"></select>
+<p class="sm" id="vk-tz"></p>
+<label class="vk-check"><input type="checkbox" id="vk-idle" checked> Только если сегодня ещё не было задач</label>
+<label class="vk-check"><input type="checkbox" id="vk-enabled" checked> Напоминания включены</label>
+<div class="exam-actions" style="margin-top:14px">
+<button class="primary" id="vk-save" type="button">Сохранить</button>
+<button class="secondary" id="vk-test" type="button">Прислать тестовое напоминание</button>
+</div>
+<p class="vk-preview" id="vk-preview" aria-label="Пример сообщения"></p>
+</section>
+<p class="report-status" id="vk-status" role="status" aria-live="polite"></p>
 </div></article>
 </main>
 <main id="history-page" hidden>
@@ -1241,12 +1297,15 @@ function navigate() {
   const showAccount = !guestMode && !signedIn && (page === 'login' || (needsSignIn && !showHome));
   const showExams = page === 'exams' && signedIn;
   const showHistory = page === 'history' && signedIn;
+  const showReminders = page === 'reminders' && signedIn;
   const remoteMetricsEntry = remote && document.body.dataset.view === 'metrics' && !guestMode;
   const showMetrics = page === 'metrics' && (mayReadMetrics() || remoteMetricsEntry);
   $('home').hidden = !showHome;
   $('account').hidden = !showAccount;
   if (showAccount && !cloud) $('account-status').textContent = 'Для входа открой настроенную сборку dist/index.html.';
-  $('training').hidden = showHome || showAccount || showExams || showHistory || showMetrics;
+  $('training').hidden = showHome || showAccount || showExams || showHistory || showReminders || showMetrics;
+  $('reminders').hidden = !showReminders;
+  $('reminders-link').hidden = !signedIn || showHome;
   $('exams').hidden = !showExams;
   $('metrics').hidden = !showMetrics;
   $('history-page').hidden = !showHistory;
@@ -1264,7 +1323,9 @@ function navigate() {
   $('practice-link').setAttribute('aria-current',$('training').hidden ? 'false' : 'page');
   $('exams-link').setAttribute('aria-current',showExams ? 'page' : 'false');
   $('history-link').setAttribute('aria-current',showHistory ? 'page' : 'false');
+  $('reminders-link').setAttribute('aria-current',showReminders ? 'page' : 'false');
   $('nav').setAttribute('aria-current',showMetrics ? 'page' : 'false');
+  if (showReminders) { $('reminders-title').focus(); void loadVkReminders(); }
   if (showExams) $({choose:'exam-choose-title',topics:'exam-topics-title',plan:'exam-plan-title',task:'exam-task-title',review:'exam-review-title'}[examStage]).focus();
   if (showHistory) {
     $('history-title').focus();
@@ -1281,6 +1342,7 @@ $('nav').onclick = () => {
 $('practice-link').onclick = () => { location.hash = 'practice'; };
 $('exams-link').onclick = () => { location.hash = 'exams'; };
 $('history-link').onclick = () => { location.hash = 'history'; };
+$('reminders-link').onclick = () => { location.hash = 'reminders'; };
 function openEntry(page) {
   if (authBusy) return;
   setGuestMode(false);
@@ -1839,6 +1901,117 @@ async function createGoogleReport(scoped = false) {
     for (const button of document.querySelectorAll('[data-doc-action]')) button.disabled = false;
   }
 }
+
+// ===== Доработка: напоминания во ВКонтакте =====
+// Все обращения к ВК идут через Edge Function vk-reminders: токен сообщества
+// хранится в секретах Supabase и в браузер не попадает.
+const vkDays = [[1,'Пн'],[2,'Вт'],[3,'Ср'],[4,'Чт'],[5,'Пт'],[6,'Сб'],[7,'Вс']];
+const vkTimeZone = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Moscow'; } catch { return 'Europe/Moscow'; } })();
+let vkLinked = false, vkBusy = false, vkRequest = 0;
+for (const [value,label] of vkDays) {
+  const item = document.createElement('label');
+  const input = document.createElement('input'); input.type = 'checkbox'; input.value = String(value);
+  input.checked = value <= 5;
+  item.append(input,document.createTextNode(label));
+  $('vk-days').append(item);
+}
+for (let minutes = 7 * 60; minutes <= 22 * 60; minutes += 30) {
+  const value = String(Math.floor(minutes / 60)).padStart(2,'0') + ':' + String(minutes % 60).padStart(2,'0');
+  const option = document.createElement('option'); option.value = value; option.textContent = value;
+  $('vk-time').append(option);
+}
+$('vk-time').value = '18:00';
+$('vk-tz').textContent = 'Часовой пояс: ' + vkTimeZone + ' (определён по устройству).';
+function vkPreview() {
+  const days = vkDays.filter(([value]) => $('vk-days').querySelector(`input[value="${value}"]`).checked).map(([,label]) => label);
+  $('vk-preview').textContent = (days.length ? `${days.join(', ')} в ${$('vk-time').value}` : 'Дни не выбраны') +
+    ($('vk-idle').checked ? ', если ещё не занимался(-ась):' : ':') +
+    '\n«Привет! Это тренажёр по математике 🐶 Сегодня ещё не было ни одной задачи — 5 минут хватит, чтобы не потерять темп.\nСтоит повторить: логарифмы (точность 40%).»';
+}
+for (const id of ['vk-days','vk-time','vk-idle']) $(id).addEventListener('change',vkPreview);
+vkPreview();
+function vkStatus(message) { $('vk-status').textContent = message; }
+function vkRender() {
+  $('vk-state').classList.toggle('on',vkLinked);
+  $('vk-state-text').textContent = vkLinked ? 'ВКонтакте подключён' : 'ВКонтакте не подключён';
+  $('vk-connect').hidden = vkLinked;
+  $('vk-unlink').hidden = !vkLinked;
+  if (vkLinked) { $('vk-code-box').hidden = true; $('vk-check').hidden = true; }
+  $('vk-settings').classList.toggle('off',!vkLinked);
+  $('vk-test').disabled = vkBusy || !vkLinked;
+  for (const id of ['vk-connect','vk-check','vk-unlink','vk-save']) $(id).disabled = vkBusy;
+}
+async function vkCall(action, extra = {}) {
+  if (!cloudClient || !accountId || guestMode) throw Error('Войди в тренажёр, чтобы настроить напоминания.');
+  const {data,error} = await cloudClient.functions.invoke('vk-reminders',{body:{action,...extra}});
+  if (error) {
+    let message = '';
+    try { message = (await error.context.json()).error || ''; } catch { /* тело ответа недоступно */ }
+    throw Error(message || 'Сервис напоминаний недоступен. Попробуй ещё раз.');
+  }
+  if (!data?.ok) throw Error(data?.error || 'Сервис напоминаний недоступен. Попробуй ещё раз.');
+  return data;
+}
+async function vkRun(action, work) {
+  if (vkBusy) return;
+  const revision = accountVersion, request = ++vkRequest;
+  vkBusy = true; vkRender();
+  try { await work(); }
+  catch (error) { if (revision === accountVersion && request === vkRequest) vkStatus(error.message); }
+  finally { if (revision === accountVersion) { vkBusy = false; vkRender(); } }
+}
+function vkApplySettings(settings) {
+  if (!settings) return;
+  for (const input of $('vk-days').querySelectorAll('input')) input.checked = settings.days.includes(Number(input.value));
+  if ([...$('vk-time').options].some(option => option.value === settings.time)) $('vk-time').value = settings.time;
+  $('vk-idle').checked = settings.onlyIfIdle !== false;
+  $('vk-enabled').checked = settings.enabled !== false;
+  vkPreview();
+}
+function loadVkReminders() {
+  return vkRun('status', async () => {
+    vkStatus('');
+    const data = await vkCall('status');
+    vkLinked = data.linked; vkApplySettings(data.settings);
+  });
+}
+$('vk-connect').onclick = () => vkRun('link', async () => {
+  const data = await vkCall('link');
+  $('vk-code').textContent = data.code;
+  $('vk-open').href = data.url;
+  $('vk-code-ttl').textContent = `Код действует ${data.expiresInMin} минут. После этого нажми «Проверить подключение».`;
+  $('vk-code-box').hidden = false; $('vk-check').hidden = false;
+  vkStatus('');
+  $('vk-open').focus();
+});
+$('vk-check').onclick = () => vkRun('status', async () => {
+  const data = await vkCall('status');
+  vkLinked = data.linked; vkApplySettings(data.settings);
+  vkStatus(vkLinked ? 'Готово! Теперь выбери дни и время и нажми «Сохранить».' :
+    'Пока не видим подключения. Открой чат с ботом, нажми «Начать» или отправь код, затем проверь ещё раз.');
+});
+$('vk-save').onclick = () => vkRun('save', async () => {
+  const days = [...$('vk-days').querySelectorAll('input:checked')].map(input => Number(input.value));
+  if (!days.length) throw Error('Выбери хотя бы один день.');
+  await vkCall('save',{days,time:$('vk-time').value,timezone:vkTimeZone,
+    onlyIfIdle:$('vk-idle').checked,enabled:$('vk-enabled').checked});
+  vkStatus(vkLinked ? 'Настройки сохранены.' : 'Настройки сохранены. Подключи ВКонтакте, чтобы получать напоминания.');
+});
+$('vk-test').onclick = () => vkRun('test', async () => {
+  vkStatus('Отправляем тестовое сообщение…');
+  await vkCall('test');
+  vkStatus('Тестовое напоминание отправлено — проверь сообщения ВКонтакте.');
+});
+$('vk-unlink').onclick = () => vkRun('unlink', async () => {
+  await vkCall('unlink');
+  vkLinked = false; vkStatus('ВКонтакте отключён, напоминания больше не придут.');
+});
+function resetVkReminders() {
+  vkRequest++; vkLinked = false; vkBusy = false;
+  $('vk-code-box').hidden = true; $('vk-check').hidden = true; vkStatus('');
+  vkRender();
+}
+vkRender();
 $('create-doc-report').onclick = () => createGoogleReport(false);
 $('complete-doc-report').onclick = () => createGoogleReport(true);
 
@@ -1895,6 +2068,7 @@ function showAccount(user) {
   cloudDiagnostics.clear();
   clearPractice();
   resetExamPreview();
+  resetVkReminders();
   if (id && location.hash === '#login') location.hash = 'exams';
   navigate();
   loadAccountRole();
@@ -1911,6 +2085,7 @@ function setGuestMode(next) {
   clearMetrics();
   clearPractice();
   resetExamPreview();
+  resetVkReminders();
 }
 let registering = false, authBusy = false, authLoading = false;
 function setAuthMode(createAccount) {
