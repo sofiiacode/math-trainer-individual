@@ -6,6 +6,7 @@
 //                  его ВК к аккаунту тренажёра.
 // Разворачивать с выключенной проверкой JWT: ВК не присылает токен Supabase,
 // подлинность события проверяется по секретному ключу VK_SECRET.
+// Настройки (VK_TOKEN, VK_SECRET, VK_CONFIRMATION): Secrets или таблица vk_config.
 // На любое событие отвечаем "ok", иначе ВК будет повторять отправку.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -14,11 +15,24 @@ const admin = createClient(
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
   { auth: { persistSession: false } },
 );
+
+// Настройки: сначала Secrets Edge Functions, иначе таблица public.vk_config
+// (закрыта RLS, читается только service_role). Кэш на 60 секунд.
+let configCache: { at: number; values: Record<string, string> } | null = null;
+async function config(name: string): Promise<string | undefined> {
+  const fromEnv = Deno.env.get(name);
+  if (fromEnv) return fromEnv;
+  if (!configCache || Date.now() - configCache.at > 60_000) {
+    const { data } = await admin.from("vk_config").select("key, value");
+    configCache = { at: Date.now(), values: Object.fromEntries((data ?? []).map((r: { key: string; value: string }) => [r.key, r.value])) };
+  }
+  return configCache.values[name] || undefined;
+}
 const OK = () => new Response("ok", { headers: { "Content-Type": "text/plain" } });
 const CODE_RE = /\b[A-HJ-NP-Z2-9]{6}\b/;
 
 async function reply(userId: number, message: string, seed: string) {
-  const token = Deno.env.get("VK_TOKEN");
+  const token = await config("VK_TOKEN");
   if (!token) return;
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(seed)));
   const randomId = new DataView(hash.buffer).getInt32(0) & 0x7fffffff;
@@ -35,9 +49,9 @@ Deno.serve(async (req) => {
   try { event = await req.json(); } catch { return OK(); }
 
   if (event?.type === "confirmation") {
-    return new Response(Deno.env.get("VK_CONFIRMATION") ?? "", { headers: { "Content-Type": "text/plain" } });
+    return new Response((await config("VK_CONFIRMATION")) ?? "", { headers: { "Content-Type": "text/plain" } });
   }
-  const secret = Deno.env.get("VK_SECRET");
+  const secret = await config("VK_SECRET");
   if (!secret || event?.secret !== secret) return OK(); // чужое или поддельное событие — игнорируем
   if (event.type !== "message_new") return OK();
 

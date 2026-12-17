@@ -3,6 +3,7 @@
 //   status | link | save | test | unlink
 // Вызов по расписанию (pg_cron, заголовок x-cron-secret):
 //   tick — разослать напоминания тем, у кого наступило время.
+// Настройки (VK_TOKEN, VK_GROUP, CRON_SECRET, TRAINER_URL): Secrets или таблица vk_config.
 // Разворачивать с выключенной проверкой JWT (Verify JWT = off):
 // пользователь проверяется вручную, cron — по секрету.
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -23,6 +24,19 @@ const admin = createClient(
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
   { auth: { persistSession: false } },
 );
+
+// Настройки: сначала Secrets Edge Functions, иначе таблица public.vk_config
+// (закрыта RLS, читается только service_role). Кэш на 60 секунд.
+let configCache: { at: number; values: Record<string, string> } | null = null;
+async function config(name: string): Promise<string | undefined> {
+  const fromEnv = Deno.env.get(name);
+  if (fromEnv) return fromEnv;
+  if (!configCache || Date.now() - configCache.at > 60_000) {
+    const { data } = await admin.from("vk_config").select("key, value");
+    configCache = { at: Date.now(), values: Object.fromEntries((data ?? []).map((r: { key: string; value: string }) => [r.key, r.value])) };
+  }
+  return configCache.values[name] || undefined;
+}
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
@@ -59,8 +73,8 @@ async function randomId(seed: string) {
 // random_id: ВК не доставит второе сообщение с тем же random_id пользователю,
 // поэтому повторная отправка того же напоминания не создаёт дубль.
 async function vkSend(userId: number, message: string, seed: string) {
-  const token = Deno.env.get("VK_TOKEN");
-  if (!token) return { ok: false, error: "VK_TOKEN не задан в секретах" };
+  const token = await config("VK_TOKEN");
+  if (!token) return { ok: false, error: "VK_TOKEN не задан" };
   const body = new URLSearchParams({
     access_token: token, v: VK_VERSION, user_id: String(userId),
     random_id: String(await randomId(seed)), message,
@@ -76,7 +90,7 @@ async function vkSend(userId: number, message: string, seed: string) {
 }
 function vkUserMessage(code?: number) {
   if (code === 901) return "Бот не может написать: открой чат с сообществом и нажми «Разрешить сообщения».";
-  if (code === 5) return "Ключ сообщества недействителен — проверь секрет VK_TOKEN.";
+  if (code === 5) return "Ключ сообщества недействителен — проверь VK_TOKEN.";
   return "ВКонтакте не принял сообщение. Попробуй ещё раз позже.";
 }
 
@@ -106,7 +120,7 @@ async function buildMessage(userId: string, kind: "reminder" | "test") {
     : "Привет! Это тренажёр по математике 🐶 Сегодня ещё не было ни одной задачи — 5 минут хватит, чтобы не потерять темп."];
   const worst = await weakTopic(userId);
   if (worst) lines.push(`Стоит повторить: ${worst.topic} (точность ${Math.round(worst.rate * 100)}%).`);
-  const url = Deno.env.get("TRAINER_URL");
+  const url = await config("TRAINER_URL");
   if (url) lines.push(`Открыть тренажёр: ${url}`);
   return lines.join("\n");
 }
@@ -167,7 +181,7 @@ Deno.serve(async (req) => {
   const action = body.action;
 
   if (action === "tick") {
-    const secret = Deno.env.get("CRON_SECRET");
+    const secret = await config("CRON_SECRET");
     if (!secret || req.headers.get("x-cron-secret") !== secret) return fail("Нет доступа", 401);
     return json({ ok: true, ...(await tick()) });
   }
@@ -191,8 +205,8 @@ Deno.serve(async (req) => {
   }
 
   if (action === "link") {
-    const group = Deno.env.get("VK_GROUP");
-    if (!group) return fail("Сообщество ВК не настроено (секрет VK_GROUP)", 500);
+    const group = await config("VK_GROUP");
+    if (!group) return fail("Сообщество ВК не настроено (VK_GROUP)", 500);
     const bytes = crypto.getRandomValues(new Uint8Array(6));
     const code = [...bytes].map((b) => CODE_ALPHABET[b % CODE_ALPHABET.length]).join("");
     const expires = new Date(Date.now() + CODE_TTL_MIN * 60 * 1000).toISOString();

@@ -28,6 +28,7 @@ pg_cron каждые 15 мин ─────────────┘   (act
 | `index.html` (корень репозитория) | Раздел «Напоминания» (меню → «Напоминания»). Сюда же перенесено исправление отчёта Google Docs (`export-google-doc`). |
 | `../../supabase/migrations/005_vk_reminders.sql` | Таблица настроек `vk_reminders` и журнал отправок `vk_reminder_log`. |
 | `../../supabase/migrations/006_vk_reminders_cron.sql` | Запуск рассылки каждые 15 минут через pg_cron. |
+| `../../supabase/migrations/007_vk_config.sql` | Запасной вариант хранения настроек, если нет прав на Secrets. |
 | `../../supabase/functions/vk-reminders/index.ts` | Подключение, настройки, тестовое сообщение, отключение и рассылка по расписанию. |
 | `../../supabase/functions/vk-callback/index.ts` | Приём сообщений боту и привязка ВК по коду. |
 
@@ -58,6 +59,8 @@ pg_cron каждые 15 мин ─────────────┘   (act
 | `CRON_SECRET` | любая длинная строка, её же вписать в `supabase/migrations/006_vk_reminders_cron.sql` |
 | `TRAINER_URL` | ссылка на тренажёр (необязательно, добавится в текст напоминания) |
 
+**Если нет прав на Secrets** (сообщение «You need additional permissions…»): выполни в SQL Editor `supabase/migrations/007_vk_config.sql`, подставив свои значения. Функции читают настройки сначала из Secrets, а если их там нет, из таблицы `vk_config`. Таблица закрыта RLS и доступна только Edge Functions. Это запасной вариант для MVP: когда владелец проекта даст права, значения лучше перенести в Secrets.
+
 ### 4. Callback API во ВКонтакте
 **Управление → Работа с API → Callback API:**
 1. Версия API: 5.199. Адрес: `https://cphfaofvvothakoctjrg.supabase.co/functions/v1/vk-callback`.
@@ -82,3 +85,4 @@ pg_cron каждые 15 мин ─────────────┘   (act
 - Напоминания приходят с точностью до 15 минут: таков шаг расписания.
 - Бот может писать только тем, кто сам открыл чат с сообществом. Это ограничение ВКонтакте.
 - Часовой пояс берётся из устройства в момент сохранения настроек.
+- Настройки ВК хранятся в закрытой таблице `vk_config`, а не в Secrets: у автора не было прав на Secrets в общем проекте.
