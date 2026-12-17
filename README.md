@@ -39,3 +39,7 @@ docs/nikita-exam-prep/                       финальный тренажёр
 ## История изменений
 
 Авторство видно в `git log`: коммиты подписаны «Команда», «Никита», «София». Подробно: `git log --stat`.
+
+## Личный отчёт Софии
+
+[Открыть отчёт по индивидуальному проекту](https://sofiiacode.github.io/math-trainer-individual/docs/sofia-vk-reminders/report.html)
