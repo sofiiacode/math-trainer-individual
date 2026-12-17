@@ -375,7 +375,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin:0 16px 20px}
 <h2>Разбор</h2><p class="explain" id="explanation"></p>
 <div class="save" id="save-status" role="status"></div>
 <div class="result-actions">
-<button class="primary" id="retry" type="button" hidden>Попробуйте еще раз</button>
+<button class="primary" id="retry" type="button" hidden>Попробуйте ещё раз</button>
 <button class="primary" id="next-task" type="button">Следующая задача</button>
 <button class="primary" id="finish-run" type="button" hidden>Завершить тренировку</button>
 <button class="link" id="result-back" type="button">К выбору темы и сложности</button>
@@ -946,8 +946,8 @@ function updateTrainingProgress() {
 }
 function startTraining() {
   if (busy || !topic || !level) return;
-  trainingRun = {topic,level,completed:0,correct:0,seen:new Set(),answerEventIds:[]};
-  reportRequestId = null;
+  trainingRun = {topic,level,completed:0,correct:0,seen:new Set(),assignmentIds:[]};
+  resetReportView();
   previous = '';
   updateTrainingProgress();
   void loadTask(false);
@@ -977,7 +977,7 @@ function finishTraining() {
   const canCreate = Boolean(cloud && accountId && !guestMode);
   $('complete-doc-report').hidden = !canCreate;
   $('complete-guest-note').hidden = canCreate;
-  $('complete-doc-status').textContent = canCreate ? 'Отчет формируется из сохраненных попыток вашего аккаунта.' : '';
+  $('complete-doc-status').textContent = canCreate ? 'Отчёт формируется из сохранённых попыток вашего аккаунта.' : '';
   $('complete-doc-link').hidden = true;
   step('complete');
   $('training-progress').hidden = true;
@@ -1172,8 +1172,8 @@ async function saveResult() {
     const receipt = await call('save',payload);
     if (revision !== accountVersion) return;
     $('given').textContent = receipt.raw; paintVerdict(receipt.correct);
-    status('✓ Прогресс сохранен');
-    if (trainingRun && typeof receipt.id === 'string') trainingRun.answerEventIds.push(receipt.id);
+    status('✓ Прогресс сохранён');
+    if (trainingRun && !resultSaved && task?.ticket?.id) trainingRun.assignmentIds.push(String(task.ticket.id));
     markTaskComplete(receipt.correct);
   } catch {
     if (revision !== accountVersion) return;
@@ -1741,6 +1741,7 @@ async function loadHistory(replace) {
     if (replace) {
       renderHistoryStats(summary);
       $('history-filters').hidden = !enhanced;
+      if (!historyTopic) latestHistoryAssignment = assignmentFromEntry(rows[0]);
     }
     const page = rows.slice(0,30);
     for (const entry of page) appendHistoryRow(entry,enhanced);
@@ -1780,9 +1781,10 @@ async function repeatTask(entry,button) {
     }
   }
 }
-// ДЗ №3: Google Docs создается на сервере. Токены Google отсутствуют в HTML.
-// Один request_id на серию повторов исключает создание повторного документа.
-let reportRequestId = null, reportBusy = false;
+// ДЗ №3: Google Docs создаётся на сервере (Supabase Edge Function export-google-doc → Google Apps Script).
+// Ключи хранятся в Secrets Supabase, в HTML их нет. Вход: assignmentId. Ответ: {ok, url, reused}.
+// Повторный запрос по тому же assignmentId возвращает уже созданный документ (reused: true).
+let reportBusy = false, latestHistoryAssignment = '';
 function reportView(message, url = '') {
   for (const id of ['doc-report-status','complete-doc-status']) $(id).textContent = message;
   for (const id of ['doc-report-link','complete-doc-link']) {
@@ -1791,37 +1793,47 @@ function reportView(message, url = '') {
     if (url) link.href = url;
   }
 }
+function resetReportView() {
+  for (const id of ['doc-report-status','complete-doc-status']) $(id).textContent = '';
+  for (const id of ['doc-report-link','complete-doc-link']) $(id).hidden = true;
+}
+function assignmentFromEntry(entry) {
+  if (!entry) return '';
+  if (entry.assignment_id) return String(entry.assignment_id);
+  const id = String(entry.id ?? '');
+  return id.endsWith(':answer') ? id.slice(0,-7) : '';
+}
 async function createGoogleReport(scoped = false) {
   if (reportBusy || !cloudClient || !accountId || guestMode) return;
-  if (scoped && (!trainingRun || trainingRun.answerEventIds.length !== RUN_LENGTH)) {
-    reportView('Для отчета по этой тренировке нужны все сохраненные ответы. Проверь сохранение задач.');
-    return;
-  }
-  if (!reportRequestId) reportRequestId = uid();
-  const currentUser = accountId;
-  const answerIds = scoped && trainingRun && trainingRun.answerEventIds.length === RUN_LENGTH
-    ? [...trainingRun.answerEventIds] : null;
-  reportBusy = true;
-  for (const button of document.querySelectorAll('[data-doc-action]')) button.disabled = true;
-  reportView('Готовим отчет на основе сохраненных ответов…');
-  try {
-    const {data,error} = await cloudClient.functions.invoke('trainer-google-report',{
-      body:{request_id:reportRequestId, ...(answerIds ? {answer_event_ids:answerIds} : {})}
-    });
-    if (error) throw error;
-    if (currentUser !== accountId || guestMode) return;
-    if (data?.status === 'processing') {
-      reportView('Отчет обрабатывается. Нажми еще раз, чтобы проверить результат.');
+  let assignmentId = '';
+  if (scoped) {
+    if (!trainingRun || trainingRun.assignmentIds.length !== RUN_LENGTH) {
+      reportView('Для отчёта нужны все сохранённые ответы тренировки. Проверь сохранение задач.');
       return;
     }
-    if (data?.status !== 'succeeded' || !/^https:\/\/docs\.google\.com\/document\/d\/[A-Za-z0-9_-]+\//.test(data.url || ''))
-      throw Error('Нет подтверждения создания документа');
-    reportView('Google Документ создан. Доступ предоставляется на почту аккаунта.', data.url);
-    reportRequestId = null;
-  } catch (error) {
+    // Пока функция принимает одно задание: передаём последнее задание тренировки.
+    assignmentId = trainingRun.assignmentIds.at(-1);
+  } else {
+    assignmentId = latestHistoryAssignment;
+    if (!assignmentId) {
+      reportView('Пока нет сохранённых ответов для отчёта. Реши хотя бы одну задачу.');
+      return;
+    }
+  }
+  const currentUser = accountId;
+  reportBusy = true;
+  for (const button of document.querySelectorAll('[data-doc-action]')) button.disabled = true;
+  reportView('Готовим отчёт на основе сохранённых ответов…');
+  try {
+    const {data,error} = await cloudClient.functions.invoke('export-google-doc',{body:{assignmentId}});
+    if (error) throw error;
     if (currentUser !== accountId || guestMode) return;
-    reportView('Не удалось создать отчет. Проверь подключение и повтори запрос.');
-    // ID намеренно не сбрасываем: повтор безопасен.
+    if (!data?.ok || !/^https:\/\/docs\.google\.com\//.test(data.url || ''))
+      throw Error('Нет подтверждения создания документа');
+    reportView(data.reused ? 'Отчёт уже был создан — вот ссылка на него.' : 'Google Документ создан.', data.url);
+  } catch {
+    if (currentUser !== accountId || guestMode) return;
+    reportView('Не удалось создать отчёт. Проверь подключение и повтори запрос.');
   } finally {
     reportBusy = false;
     for (const button of document.querySelectorAll('[data-doc-action]')) button.disabled = false;
@@ -1869,9 +1881,8 @@ function showAccount(user) {
   const id = user?.id || '';
   if (accountId === id) return;
   accountId = id;
-  reportRequestId = null;
-  $('doc-report-link').hidden = true;
-  $('doc-report-status').textContent = '';
+  latestHistoryAssignment = '';
+  resetReportView();
   canViewMetrics = false;
   if (guestMode) return;
   accountVersion++;
@@ -1891,9 +1902,8 @@ function showAccount(user) {
 function setGuestMode(next) {
   if (guestMode === next) return;
   guestMode = next;
-  reportRequestId = null;
-  $('doc-report-link').hidden = true;
-  $('doc-report-status').textContent = '';
+  latestHistoryAssignment = '';
+  resetReportView();
   accountVersion++;
   historyRequest++;
   historyTopic = ''; repeatRequest = null;
