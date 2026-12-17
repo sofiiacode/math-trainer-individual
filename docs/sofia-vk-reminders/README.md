@@ -57,7 +57,9 @@ pg_cron каждые 15 мин ─────────────┘   (act
 | `VK_SECRET` | любая длинная строка, её же вписать в Callback API (шаг 4) |
 | `VK_CONFIRMATION` | строка подтверждения из Callback API (шаг 4) |
 | `CRON_SECRET` | любая длинная строка, её же вписать в `supabase/migrations/006_vk_reminders_cron.sql` |
-| `TRAINER_URL` | ссылка на тренажёр (необязательно, добавится в текст напоминания) |
+| `TRAINER_URL` | `https://sofiiacode.github.io/math-trainer-individual/` (добавляется в текст напоминания) |
+
+**Как настроено в нашем проекте.** У автора нет прав на Secrets, поэтому все значения, включая `TRAINER_URL`, хранятся в таблице `vk_config`.
 
 **Если нет прав на Secrets** (сообщение «You need additional permissions…»): выполни в SQL Editor `supabase/migrations/007_vk_config.sql`, подставив свои значения. Функции читают настройки сначала из Secrets, а если их там нет, из таблицы `vk_config`. Таблица закрыта RLS и доступна только Edge Functions. Это запасной вариант для MVP: когда владелец проекта даст права, значения лучше перенести в Secrets.
 
