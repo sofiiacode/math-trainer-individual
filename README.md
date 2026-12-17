@@ -43,3 +43,7 @@ docs/nikita-exam-prep/                       финальный тренажёр
 ## Личный отчёт Софии
 
 [Открыть отчёт по индивидуальному проекту](https://sofiiacode.github.io/math-trainer-individual/docs/sofia-vk-reminders/report.html)
+
+## Личный отчёт Никиты
+
+[Открыть финальный HTML-отчёт](https://sofiiacode.github.io/math-trainer-individual/docs/nikita-exam-prep/%D0%9E%D1%82%D1%87%D1%91%D1%82%20%D0%BF%D0%BE%20%D0%B3%D0%BB%D1%83%D0%B1%D0%B8%D0%BD%D0%BD%D1%8B%D0%BC%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B2%D1%8C%D1%8E.html)
