@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Личный отчёт · Напоминания во ВКонтакте · Тренажёр по математике</title>
+<style>
+:root{color-scheme:light;--ink:#1b202a;--muted:#5a6472;--line:#e4e8f0;--panel:#f5f7fa;--blue:#2447e8;--blue-soft:#eef2fe;--ok:#1e7a46;--ok-soft:#eaf4ee;--error:#b33730;--warn:#8a5a00;--warn-soft:#fff6e0}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#f4f6fb;color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}
+.bar{max-width:1040px;margin:auto;padding:12px 24px;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:750;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mark{display:grid;place-items:center;width:34px;height:34px;flex-shrink:0;border-radius:11px;background:var(--blue);color:#fff;font-weight:650;font-size:23px}
+.nav{display:flex;gap:4px;overflow-x:auto}
+.nav a{text-decoration:none;padding:7px 11px;border-radius:11px;font-size:14px;font-weight:650;white-space:nowrap;color:var(--ink)}
+.nav a:hover{background:var(--panel)}
+main{width:min(100% - 32px,1040px);margin:32px auto 40px}
+.surface{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;margin:0 0 20px}
+.stripe{height:4px;background:var(--blue)}
+.inner{padding:30px}
+.eyebrow{display:inline-block;background:var(--blue);color:#fff;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:650;margin-bottom:12px}
+h1{font-size:clamp(28px,5vw,41px);letter-spacing:-.04em;line-height:1.08;margin:0 0 16px}
+h2{font-size:24px;letter-spacing:-.02em;margin:0 0 12px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:#3b4555;max-width:820px}
+.muted{color:var(--muted)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:22px 0 0}
+.meta div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.meta small{display:block;color:var(--muted);font-size:13px}
+.meta strong{display:block;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.links a{display:inline-block;border:1px solid var(--line);border-radius:14px;padding:8px 13px;font-weight:650;text-decoration:none;background:#fff}
+.links a:hover{border-color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:18px 0 4px}
+.stat{border:2px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:30px;line-height:1.1;color:var(--blue);font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--muted)}
+.bubble{background:var(--panel);border-radius:6px 15px 15px;padding:12px 15px;margin:0 0 12px}
+.bubble.ok{background:var(--ok-soft);color:#174f30}
+.bubble.warn{background:var(--warn-soft);color:#5d4300}
+.quotes{display:grid;gap:10px;margin:12px 0}
+.quote{border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:0 14px 14px 0;padding:11px 15px}
+.quote p{margin:0}
+.quote cite{display:block;font-style:normal;font-size:14px;color:var(--muted);margin-top:5px}
+.quote cite a{font-weight:650}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.card{border:2px solid var(--line);border-radius:16px;padding:14px}
+.card strong{display:block}
+.card small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--panel);font-size:14px;color:var(--muted);font-weight:650}
+tr:last-child td{border-bottom:0}
+td code,p code,li code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:0 5px;font-size:13.5px}
+.ok{color:var(--ok);font-weight:650}.no{color:var(--muted);font-weight:650}.part{color:var(--warn);font-weight:650}
+.fill{background:var(--warn-soft);border:1px dashed #e0b85a;border-radius:6px;padding:0 6px;color:#5d4300}
+ol,ul{padding-left:22px;margin:6px 0 12px}li{margin:4px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols>div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.cols h3{margin-top:0}
+/* расшифровки */
+.searchbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 10px}
+.searchbar label{font-weight:650}
+.searchbar input{width:min(420px,100%);border:1px solid #aeb8c7;border-radius:14px;padding:10px 13px;background:#fff}
+.searchbar span{color:var(--muted);font-size:14px}
+.interview{border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:16px 0 0;scroll-margin-top:85px}
+.interview-head{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:20px 22px 12px}
+.interview-head .eyebrow{margin-bottom:6px}
+.interview-head h2{margin:0 0 2px;font-size:21px}
+.interview-head p{margin:0;color:var(--muted)}
+.backtop{font-size:14px;white-space:nowrap}
+.interview-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--panel);padding:12px 22px;font-size:14px;color:#3b4555}
+.interview-summary p{margin:0}
+.turns{padding:4px 22px 14px}
+.turn{display:grid;grid-template-columns:130px 1fr;gap:16px;border-bottom:1px solid var(--line);padding:14px 0;scroll-margin-top:90px}
+.turn:last-child{border-bottom:0}
+.turn:target{background:#fff6e0;outline:6px solid #fff6e0;border-radius:4px}
+.turn-meta{display:flex;flex-direction:column;line-height:1.35}
+.speaker{font-size:14px;font-weight:700;color:var(--blue)}
+.interviewer .speaker{color:var(--muted)}
+time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:3px}
+.turn p{margin:0}
+.interviewer p{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:14px;margin:24px 0 0}
+@media(max-width:760px){.inner{padding:20px}.meta,.stats{grid-template-columns:1fr 1fr}.cards,.cols,.interview-summary{grid-template-columns:1fr}.turn{grid-template-columns:1fr;gap:4px}.turn-meta{flex-direction:row;gap:10px;align-items:baseline}time{margin:0}.bar{flex-wrap:wrap}}
+@media print{body{background:#fff;font-size:10.5pt}.top{position:static}.nav,.searchbar,.backtop{display:none!important}.surface{border:0;border-radius:0;margin:0 0 10px;break-inside:auto}.inner{padding:8px 0}.stripe{display:none}.interview,.quote,tr{break-inside:avoid}a{color:inherit;text-decoration:none}}
+</style>
+</head>
+<body id="top">
+<header class="top"><div class="bar">
+<div class="brand"><span class="mark" aria-hidden="true">∑</span> Тренажёр по математике</div>
+<nav class="nav" aria-label="Содержание"><a href="#interviews">Интервью</a><a href="#problem">Проблема</a><a href="#change">Доработка</a><a href="#checks">Проверки</a><a href="#ai">Выводы</a><a href="#transcripts">Расшифровки</a></nav>
+</div></header>
+<main>
+
+<section class="surface"><div class="stripe"></div><div class="inner">
+<span class="eyebrow">Личный отчёт · индивидуальный проект</span>
+<h1>Личный отчёт: напоминания о тренировках во ВКонтакте</h1>
+<p class="lead">Все три собеседника говорят, что им трудно заниматься регулярно, а обычные напоминалки требуют ручной настройки. Поэтому тренажёр теперь сам присылает во ВКонтакте напоминание о занятии и называет самую слабую тему. Доработка работает на живом сайте, пройдено 11 из 12 живых проверок.</p>
+<div class="meta">
+<div><small>ФИО</small><strong><span class="fill">Прусова София Игоревна</span></strong></div>
+<div><small>Учебная группа</small><strong>1</strong></div>
+<div><small>Команда</small><strong>3</strong></div>
+<div><small>Продукт</small><strong>Тренажёр по математике</strong></div>
+</div>
+<div class="links">
+<a href="https://sofiiacode.github.io/math-trainer-individual/">Сайт тренажёра</a>
+<a href="https://github.com/sofiiacode/math-trainer-individual">Репозиторий</a>
+<a href="https://github.com/sofiiacode/math-trainer-individual/blob/main/docs/sofia-vk-reminders/README.md">Описание доработки</a>
+<a href="https://github.com/sofiiacode/math-trainer-individual/blob/main/docs/sofia-vk-reminders/TESTS.md">Проверки</a>
+<a href="https://github.com/sofiiacode/math-trainer-individual/blob/main/docs/sofia-vk-reminders/AI_USAGE.md">Использование ИИ</a>
+</div>
+</div></section>
+
+<section class="surface" id="interviews"><div class="inner">
+<span class="eyebrow">1 · Интервью</span>
+<h2>Три интервью с реальными пользователями</h2>
+<p>Собеседники обозначены как Респондент 1–3, персональных сведений в отчёте нет. Полные расшифровки с таймкодами приведены в <a href="#transcripts">приложении</a>, у каждой цитаты есть ссылка на её место в расшифровке.</p>
+<div class="cards">
+<div class="card"><strong>Респондент 1</strong><small>GMAT, готовится с репетитором. Совмещает подготовку с работой и учёбой.</small></div>
+<div class="card"><strong>Респондент 2</strong><small>Магистратура, экзамен по высшей математике. Готовилась по тестам, которые составляла нейросеть.</small></div>
+<div class="card"><strong>Респондент 3</strong><small>Вспоминает подготовку к ЕГЭ, когда нужно было готовиться сразу к нескольким экзаменам.</small></div>
+</div>
+<p>Интервью проведены до начала доработки. Записи сохранены с согласия участников. Расшифровки сделаны с помощью <span class="fill">инструмент расшифровки</span>, важные места сверены с записью.</p>
+<p class="muted">Записи интервью: <span class="fill">ссылка</span> · Исходные расшифровки: <span class="fill">ссылка</span> · Разбор интервью и 21 гипотеза: <span class="fill">ссылка на отчёт по интервью</span></p>
+</div></section>
+
+<section class="surface" id="problem"><div class="inner">
+<span class="eyebrow">2 · Проблема</span>
+<h2>Заниматься регулярно трудно, а напоминалки отнимают силы</h2>
+<div class="stats">
+<div class="stat"><b>3 из 3</b><span>говорят, что трудно садиться за занятия регулярно</span></div>
+<div class="stat"><b>3 из 3</b><span>не пользуются напоминаниями или собирают их из разных инструментов</span></div>
+<div class="stat"><b>2</b><span>прямо просят напоминания внутри сервиса</span></div>
+<div class="stat"><b>1</b><span>называет канал: почту или ВКонтакте</span></div>
+</div>
+
+<h3>Регулярность — общая трудность</h3>
+<div class="quotes">
+<div class="quote"><p>«…для меня самое сложное — это дисциплина и тайминг… подготовка к экзамену тянется уже целый год»</p><cite><a href="#i1-4">Респондент 1 · 1:08</a></cite></div>
+<div class="quote"><p>«…сложно заставить себя сесть за то, что тебе не нравится»</p><cite><a href="#i2-4">Респондент 2 · 1:18</a></cite></div>
+<div class="quote"><p>«Сложно было регулярно садиться за занятия и не отвлекаться…»</p><cite><a href="#i3-4">Респондент 3 · 0:24</a></cite></div>
+</div>
+
+<h3>Почему не помогают обычные напоминалки</h3>
+<div class="quotes">
+<div class="quote"><p>«…есть напоминалки по подготовке через всякие там будильники… Но не хватает чего-то единого»</p><cite><a href="#i1-8">Респондент 1 · 2:37</a></cite></div>
+<div class="quote"><p>«Обычно на их настройку нужно реально много времени… слишком много занимает моей энергии»</p><cite><a href="#i2-8">Респондент 2 · 2:50</a></cite></div>
+<div class="quote"><p>«Не привыкла планировать учёбу через какие-либо сторонние приложения… на это тратится ещё дополнительное время»</p><cite><a href="#i3-8">Респондент 3 · 1:10</a></cite></div>
+</div>
+
+<h3>Каким должно быть напоминание</h3>
+<div class="quotes">
+<div class="quote"><p>«…когда я несколько дней не садился за какую-то тему, на которой я остановился, чтобы мне присылалось уведомление»</p><cite><a href="#i1-10">Респондент 1 · 3:23</a></cite></div>
+<div class="quote"><p>«…самое удобное - это почта или Вконтакте… не пришлось скачивать какие-либо сторонние приложения»</p><cite><a href="#i3-12">Респондент 3 · 2:19</a></cite></div>
+<div class="quote"><p>«…чтобы они не слишком часто приходили и не заставляли меня выключать их»</p><cite><a href="#i3-12">Респондент 3 · 2:19</a></cite></div>
+</div>
+
+<div class="bubble ok"><strong>Выбранная проблема.</strong> Ученики бросают регулярные занятия, а напоминания, которые нужно собирать и настраивать вручную в отдельных приложениях, отнимают у них силы. Это совпадает с командной гипотезой 4 о напоминаниях в удобном канале и с гипотезами исследования H06 (гибкие напоминания без ручной возни) и H08 (привычные каналы без нового приложения).</div>
+
+<h3>Как цитаты повлияли на решения</h3>
+<div class="table-wrap"><table>
+<tr><th>Что сказали в интервью</th><th>Решение в доработке</th></tr>
+<tr><td>Напоминания нужны там, где человек и так сидит, без нового приложения (<a href="#i3-12">Р3 · 2:19</a>)</td><td>Бот сообщества ВКонтакте. Устанавливать ничего не нужно.</td></tr>
+<tr><td>Настройка напоминаний занимает много времени и сил (<a href="#i2-8">Р2 · 2:50</a>)</td><td>Подключение в одно касание: код передаётся в ссылке на чат. Дни и время выбираются один раз.</td></tr>
+<tr><td>Напоминания не должны приходить слишком часто (<a href="#i3-12">Р3 · 2:19</a>)</td><td>Не больше одного напоминания в день. Если ученик уже занимался сегодня, напоминания нет. Отключить можно одной кнопкой.</td></tr>
+<tr><td>Нужна тема, на которой человек остановился (<a href="#i1-10">Р1 · 3:23</a>)</td><td>В напоминании указана самая слабая тема по последним 50 ответам.</td></tr>
+<tr><td>Инструменты разрознены, не хватает единого места (<a href="#i1-8">Р1 · 2:37</a>)</td><td>Напоминания настраиваются прямо в тренажёре, в разделе «Напоминания».</td></tr>
+</table></div>
+<p class="muted">Что не сделано: напоминание <em>после нескольких дней паузы</em> (<a href="#i1-10">Р1 · 3:23</a>, гипотеза H07). Сейчас напоминания приходят по выбранному расписанию, а не после паузы. Доставка на почту (<a href="#i3-12">Р3 · 2:19</a>) тоже не сделана, выбран один канал.</p>
+</div></section>
+
+<section class="surface" id="change"><div class="inner">
+<span class="eyebrow">3 · Доработка</span>
+<h2>Что изменилось в сценарии</h2>
+<div class="cols">
+<div><h3>Было</h3><p>В командном тренажёре с разделом подготовки к ЕГЭ напоминаний не было. Ученик сам должен был помнить, что пора заниматься, или ставить будильник в другом приложении.</p></div>
+<div><h3>Стало</h3><ol>
+<li>Ученик открывает раздел «Напоминания» и нажимает «Подключить ВКонтакте».</li>
+<li>Тренажёр показывает одноразовый код (действует 15 минут) и ссылку на чат с ботом.</li>
+<li>Ученик нажимает в чате «Начать» или отправляет код. Бот отвечает «Готово!».</li>
+<li>Ученик выбирает дни и время и может сразу прислать себе тестовое напоминание.</li>
+<li>Каждые 15 минут Supabase проверяет расписание. Если время пришло, а ученик сегодня ещё не занимался, бот присылает напоминание со слабой темой.</li>
+</ol></div>
+</div>
+<h3>Критерии готовности</h3>
+<ul>
+<li>Ученик подключает ВКонтакте меньше чем за 2 минуты без помощи.</li>
+<li>Напоминание приходит в выбранный день и время с точностью до 15 минут.</li>
+<li>Если ученик уже занимался сегодня, напоминание не приходит.</li>
+<li>За день приходит не больше одного напоминания.</li>
+<li>Ошибки ВКонтакте показываются в тренажёре понятным текстом и записываются в журнал.</li>
+<li>Ученик видит и меняет только свои настройки и может отключить напоминания одной кнопкой.</li>
+<li>Ключ сообщества не попадает ни в браузер, ни в репозиторий.</li>
+</ul>
+<p class="muted">Исходную и обновлённую версии можно сравнить по истории коммитов: версия без раздела «Напоминания» и текущая версия на <a href="https://sofiiacode.github.io/math-trainer-individual/">сайте</a>.</p>
+
+<h3>Реализация</h3>
+<p>Доработка собрана без ручного программирования: код писал ИИ (Claude) по моим запросам, а сервисы я настраивала в панелях Supabase и ВКонтакте. Развёртывание и проверки тоже делала сама.</p>
+<div class="table-wrap"><table>
+<tr><th>Часть</th><th>Где</th><th>Что сделано</th></tr>
+<tr><td>Интерфейс</td><td><code>index.html</code></td><td>Раздел «Напоминания»: подключение, дни и время, тестовое сообщение, отключение</td></tr>
+<tr><td>База данных</td><td><code>supabase/migrations/005–007</code></td><td>Таблицы настроек и журнала, запуск по расписанию через pg_cron, закрытая таблица <code>vk_config</code></td></tr>
+<tr><td>Функции</td><td><code>vk-reminders</code>, <code>vk-callback</code></td><td>Рассылка по расписанию, привязка ВКонтакте по коду, ответы бота</td></tr>
+<tr><td>Сообщество ВК</td><td>Панель ВКонтакте</td><td>Сообщения, бот, ключ доступа, Callback API</td></tr>
+</table></div>
+<p><strong>Промпты по порядку:</strong></p>
+<ol>
+<li>Сделать интеграцию с ВКонтакте для напоминаний о тренировках. Основа: командный тренажёр, гипотезы и раздел Никиты.</li>
+<li>Держать доработку отдельно от общего кода команды, в нашей с Никитой версии продукта. Разделить историю изменений, сделать README и проверки.</li>
+<li>Пошагово провести настройку сообщества, Supabase и Callback API и разобрать ошибки по скриншотам.</li>
+</ol>
+<p><strong>Настройки.</strong></p>
+<div class="table-wrap"><table>
+<tr><th>Где</th><th>Настройка</th></tr>
+<tr><td>Supabase · pg_cron</td><td>Задание <code>vk-reminders-tick</code> запускается каждые 15 минут</td></tr>
+<tr><td>Supabase · Edge Functions</td><td><code>vk-reminders</code> и <code>vk-callback</code>, проверка JWT выключена: пользователь проверяется внутри функции, ВКонтакте — по секретному ключу, расписание — по <code>CRON_SECRET</code></td></tr>
+<tr><td>Supabase · таблица <code>vk_config</code></td><td><code>VK_TOKEN</code>, <code>VK_GROUP</code>, <code>VK_SECRET</code>, <code>VK_CONFIRMATION</code>, <code>CRON_SECRET</code>, <code>TRAINER_URL</code>. Таблица закрыта RLS, значения в отчёт не входят</td></tr>
+<tr><td>ВКонтакте · сообщество</td><td>Сообщения и возможности ботов включены, кнопка «Начать», ключ доступа с правом «Сообщения сообщества»</td></tr>
+<tr><td>ВКонтакте · Callback API</td><td>Версия API 5.199, событие «Входящее сообщение», адрес функции <code>vk-callback</code></td></tr>
+<tr><td>Тренажёр</td><td>Код привязки действует 15 минут, слабая тема — по последним 50 ответам, часовой пояс берётся из устройства</td></tr>
+</table></div>
+<p><strong>Решение по ходу работы.</strong> У меня не было прав на Secrets в общем проекте Supabase, поэтому сервер ВКонтакте сначала не подтверждался. Я перенесла настройки в закрытую таблицу <code>vk_config</code>, доступную только функциям.</p>
+<p><strong>Работа в командном продукте.</strong> Доработка встроена в командный тренажёр: тот же вход, тот же проект Supabase и те же данные о решённых задачах. Слабая тема берётся из ответов ученика в тренажёре, а напоминание не приходит, если ученик уже решал задачи сегодня.</p>
+<p><strong>Личный вклад.</strong> Мои коммиты подписаны моим именем, коммиты Никиты — его именем. Раздел подготовки к ЕГЭ — зона ответственности Никиты, напоминания во ВКонтакте — моя.</p>
+</div></section>
+
+<section class="surface" id="checks"><div class="inner">
+<span class="eyebrow">4 · Технические проверки</span>
+<h2>Пройдено 11 из 12 живых проверок</h2>
+<p>Проверки шли с настоящим ВКонтакте и Supabase, результат сверялся с журналом <code>vk_reminder_log</code>. Отдельно пройдены все 14 проверок интерфейса с подменённым сервером.</p>
+<div class="table-wrap"><table>
+<tr><th>№</th><th>Сценарий</th><th>Ожидаемо</th><th>Фактически</th></tr>
+<tr><td>B1</td><td>Подтверждение сервера ВК</td><td>Сервер подтверждён</td><td class="ok">Пройдено после переноса настроек в <code>vk_config</code></td></tr>
+<tr><td>B2</td><td>Привязка по ссылке</td><td>Бот: «Готово!»</td><td class="ok">Пройдено, в журнале <code>link / sent</code></td></tr>
+<tr><td>B3</td><td>Привязка кодом вручную</td><td>Бот: «Готово!»</td><td class="ok">Пройдено, в журнале <code>link / sent</code></td></tr>
+<tr><td>B4</td><td>Устаревший код</td><td>Бот: «Код не найден или устарел»</td><td class="ok">Пройдено</td></tr>
+<tr><td>B5</td><td>Тестовое напоминание</td><td>Сообщение во ВК</td><td class="ok">Пришло, слабая тема: тригонометрия (17%)</td></tr>
+<tr><td>B6</td><td>Рассылка по расписанию</td><td>Задание запускается само</td><td class="ok">Задание pg_cron отработало автоматически</td></tr>
+<tr><td>B7</td><td>Ученик уже занимался</td><td>Сообщения нет</td><td class="ok">В журнале <code>reminder / skipped</code></td></tr>
+<tr><td>B8</td><td>Неверный ключ ВК</td><td>Понятная ошибка, запись в журнале</td><td class="ok">Ошибка показана, <code>test / failed</code>. После восстановления ключа — <code>test / sent</code></td></tr>
+<tr><td>B9</td><td>Повтор рассылки</td><td>Второго сообщения за день нет</td><td class="part">Частично: два запуска подряд без дубля, повтор в момент напоминания не проверялся</td></tr>
+<tr><td>B10</td><td>Запуск без секрета</td><td>Ответ 401</td><td class="ok">401 «Нет доступа»</td></tr>
+<tr><td>B11</td><td>Второй аккаунт</td><td>Не видит чужих настроек</td><td class="no">Не проверено</td></tr>
+<tr><td>B12</td><td>Отключение</td><td>Напоминаний нет</td><td class="ok"><code>enabled = false</code>, связь с ВК удалена</td></tr>
+</table></div>
+<p><strong>Исправленная ошибка.</strong> Сервер ВКонтакте не подтверждался: функция возвращала пустую строку, потому что не могла прочитать настройки из Secrets. После переноса настроек в <code>vk_config</code> и повторного развёртывания проверка B1 прошла.</p>
+</div></section>
+
+
+
+<section class="surface" id="ai"><div class="inner">
+<span class="eyebrow">6 · ИИ, выводы и ограничения</span>
+<h2>Использование ИИ</h2>
+<div class="cols">
+<div><h3>Что сделал ИИ</h3><ul>
+<li>Предложил схему привязки через одноразовый код и Callback API.</li>
+<li>Написал интерфейс, SQL-миграции и обе функции, добавил защиту от дублей и журнал.</li>
+<li>По логам нашёл причину ошибки подтверждения сервера.</li>
+<li>Подготовил README и таблицу проверок.</li>
+<li>Помог собрать этот отчёт и сверить цитаты в нём с расшифровками.</li>
+</ul></div>
+<div><h3>Что сверила и проверила я</h3><ul>
+<li>Связь доработки с цитатами из интервью и гипотезой 4.</li>
+<li>Настройку сообщества ВКонтакте и Supabase.</li>
+<li>Все живые проверки — по журналу <code>vk_reminder_log</code>.</li>
+<li>Понятность текстов бота и интерфейса для школьника.</li>
+<li>Что секретов нет ни в браузере, ни в репозитории.</li>
+</ul></div>
+</div>
+<p><strong>Ошибка ИИ.</strong> При сборке истории репозитория ИИ указал условные адреса почты авторов, и GitHub показал среди участников посторонних людей. Я переписала историю с правильными адресами.</p>
+
+<h2 style="margin-top:24px">Вывод</h2>
+<p>Доработка работает от начала до конца: ученик подключает ВКонтакте, получает напоминание со слабой темой и может его отключить. Решения в ней опираются на конкретные цитаты из интервью.</p>
+<h3>Ограничения</h3>
+<ul>
+<li>Три интервью дают качественные сигналы, но не показывают, насколько потребность распространена. Основную метрику — долю тренировочных дней за неделю — за время проекта измерить не удалось.</li>
+<li>Напоминание после паузы (H07) и доставка на почту не сделаны.</li>
+<li>Напоминания приходят с точностью до 15 минут, это шаг расписания.</li>
+<li>Бот может писать только тем, кто сам открыл чат с сообществом, — так устроен ВКонтакте.</li>
+<li>Изоляция данных вторым аккаунтом (B11) вживую не проверена, хотя таблицы закрыты RLS.</li>
+<li>Настройки хранятся в закрытой таблице <code>vk_config</code>, а не в Secrets: у меня нет прав на Secrets в общем проекте.</li>
+</ul>
+</div></section>
+
+<section class="surface" id="transcripts"><div class="inner">
+<span class="eyebrow">Приложение</span>
+<h2>Расшифровки интервью</h2>
+<p class="muted">Все 39 реплик по порядку. Время и формулировки сохранены. Имена заменены на «Респондент 1–3».</p>
+<div class="searchbar"><label for="transcript-search">Найти в расшифровках</label><input id="transcript-search" type="search" placeholder="Например: напоминания или пробники" autocomplete="off"><span id="search-count" aria-live="polite"></span></div>
+<section class="interview" id="interview-1" aria-labelledby="interview-1-title">
+      <div class="interview-head"><div><span class="eyebrow">Интервью 1 · Страницы 1–2</span><h2 id="interview-1-title">Респондент 1</h2><p>GMAT · подготовка с репетитором</p></div><a class="backtop" href="#top">Наверх ↑</a></div>
+      <div class="interview-summary"><p><strong>Основная трудность</strong><br>Дефицит времени, дисциплина и ручной учёт прогресса.</p><p><strong>Что просит</strong><br>Скорость и точность, единый сервис, большой банк, английский язык, помощник, напоминания.</p></div>
+      <div class="turns"><div class="turn interviewer" id="i1-1" data-search="интервьюер респондент 1, расскажи, пожалуйста, как ты последний раз готовился к экзамену по математике? это был какой-то важный тест или это был какой-то экзамен? и как ты вообще подходил к вопросу подготовки?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>0:01</time></div>
+        <p>Респондент 1, расскажи, пожалуйста, как ты последний раз готовился к экзамену по математике? Это был какой-то важный тест или это был какой-то экзамен? И как ты вообще подходил к вопросу подготовки?</p></div><div class="turn respondent" id="i1-2" data-search="респондент 1 последний раз, когда я к чему-то готовился, это был gmat. это экзамен по математике на английском языке. он нужен для поступления на бизнес-магистратуру в европу. вот. и я думаю, что он для меня очень важен, но в определённой какой-то степени. то есть я стараюсь к нему готовиться, но понимаю, что для меня это не приоритетно, но он стоит денег дорого, и каждый раз ехать его сдавать стоит дорого, и поэтому при подготовке я отношусь максимально серьёзно, да.">
+        <div class="turn-meta"><span class="speaker">Респондент 1</span><time>0:16</time></div>
+        <p>Последний раз, когда я к чему-то готовился, это был GMAT. Это экзамен по математике на английском языке. Он нужен для поступления на бизнес-магистратуру в Европу. Вот. И я думаю, что он для меня очень важен, но в определённой какой-то степени. То есть я стараюсь к нему готовиться, но понимаю, что для меня это не приоритетно, но он стоит денег дорого, и каждый раз ехать его сдавать стоит дорого, и поэтому при подготовке я отношусь максимально серьёзно, да.</p></div><div class="turn interviewer" id="i1-3" data-search="интервьюер окей, поняла. когда вы последний раз готовились к экзамену или тесту и с чем самым негативным или неприятным, ну, ты сталкивался? может быть, тебе не понравились задачи, ты не нашёл нужного материала для подготовки или не нашёл решения задачи или что-то другое?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>0:47</time></div>
+        <p>Окей, поняла. Когда вы последний раз готовились к экзамену или тесту и с чем самым негативным или неприятным, ну, ты сталкивался? Может быть, тебе не понравились задачи, ты не нашёл нужного материала для подготовки или не нашёл решения задачи или что-то другое?</p></div><div class="turn respondent" id="i1-4" data-search="респондент 1 вообще, когда готовишься (я готовлюсь с репетитором), она для меня готовит какие-то задачи, и на самом деле задач достаточно много. они однотипны, но охватывают большую часть экзамена. а в целом, наверное, для меня самое сложное — это дисциплина и тайминг. с работой и учёбой вообще не успеваю сесть и сделать даже несколько номеров по вечерам, приходится переносить на выходные, и там постоянно появляются какие-то планы личные. и в моём случае подготовка к экзамену тянется уже целый год, и это ужасно.">
+        <div class="turn-meta"><span class="speaker">Респондент 1</span><time>1:08</time></div>
+        <p>Вообще, когда готовишься (я готовлюсь с репетитором), она для меня готовит какие-то задачи, и на самом деле задач достаточно много. Они однотипны, но охватывают большую часть экзамена. А в целом, наверное, для меня самое сложное — это дисциплина и тайминг. С работой и учёбой вообще не успеваю сесть и сделать даже несколько номеров по вечерам, приходится переносить на выходные, и там постоянно появляются какие-то планы личные. И в моём случае подготовка к экзамену тянется уже целый год, и это ужасно.</p></div><div class="turn interviewer" id="i1-5" data-search="интервьюер а почему ты вообще откладывал на потом? то есть чего тебе не хватало? какая мотивация?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>1:43</time></div>
+        <p>А почему ты вообще откладывал на потом? То есть чего тебе не хватало? Какая мотивация?</p></div><div class="turn respondent" id="i1-6" data-search="респондент 1 мне вообще очень помогают разные инструменты для отслеживания прогресса, и это мне придаёт сил. то есть я иногда трачу время на создание там табличек в excel, дашбордов всяких, чтобы смотреть на свой прогресс по теме. может быть, количество решённых задач, доля верных. а в gmat очень важна вообще скорость решения задач, потому что мы ограничены временем. и поэтому для меня эта метрика, наверное, на самом высоком приоритете. на том же уровне, как и доля верных заданий. и постоянно заниматься этим мониторингом и планированием сильно утомляет.">
+        <div class="turn-meta"><span class="speaker">Респондент 1</span><time>1:53</time></div>
+        <p>Мне вообще очень помогают разные инструменты для отслеживания прогресса, и это мне придаёт сил. То есть я иногда трачу время на создание там табличек в Excel, дашбордов всяких, чтобы смотреть на свой прогресс по теме. Может быть, количество решённых задач, доля верных. А в GMAT очень важна вообще скорость решения задач, потому что мы ограничены временем. И поэтому для меня эта метрика, наверное, на самом высоком приоритете. На том же уровне, как и доля верных заданий. И постоянно заниматься этим мониторингом и планированием сильно утомляет.</p></div><div class="turn interviewer" id="i1-7" data-search="интервьюер я поняла. а подскажи, пожалуйста, пользовался ли ты каким-нибудь инструментом с напоминаниями об учёбе или со отслеживанием прогресса? и если пользовался, то почему? и если нет, то тоже почему?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>2:24</time></div>
+        <p>Я поняла. А подскажи, пожалуйста, пользовался ли ты каким-нибудь инструментом с напоминаниями об учёбе или со отслеживанием прогресса? И если пользовался, то почему? И если нет, то тоже почему?</p></div><div class="turn respondent" id="i1-8" data-search="респондент 1 я пользовался и даже делал их сам, но проблема, что на них нужно время каждый раз что-то сохранять, создавать, изменять. это неудобно, что там есть 25 инструментов, есть excel для отслеживания прогресса, есть мирошка (*прим. - miro) для планирования учёбы и разбора задач, есть напоминалки по подготовке через всякие там будильники и так далее. но не хватает чего-то единого, как, например, если бы на платформе там решу егэ добавили функции с планированием прогресса, напоминаниями, то я бы первым это использовал.">
+        <div class="turn-meta"><span class="speaker">Респондент 1</span><time>2:37</time></div>
+        <p>Я пользовался и даже делал их сам, но проблема, что на них нужно время каждый раз что-то сохранять, создавать, изменять. Это неудобно, что там есть 25 инструментов, есть Excel для отслеживания прогресса, есть Мирошка (*Прим. - Miro) для планирования учёбы и разбора задач, есть напоминалки по подготовке через всякие там будильники и так далее. Но не хватает чего-то единого, как, например, если бы на платформе там Решу ЕГЭ добавили функции с планированием прогресса, напоминаниями, то я бы первым это использовал.</p></div><div class="turn interviewer" id="i1-9" data-search="интервьюер спасибо, я поняла. и мой последний вопрос. представь свой идеальный инструмент по подготовке к экзамену по математике. каким он должен быть?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>3:11</time></div>
+        <p>Спасибо, я поняла. И мой последний вопрос. Представь свой идеальный инструмент по подготовке к экзамену по математике. Каким он должен быть?</p></div><div class="turn respondent" id="i1-10" data-search="респондент 1 если какой-то общий экзамен для всех, то есть, какой-то общий инструмент для всех экзаменов и какая-то единая входная точка, то, наверное, нужны типовые задачи. нужно очень-очень много задач на совершенно разные темы. нужна адаптивность к английскому языку, если это английские зарубежные экзамены. хочется иметь какого-то виртуального помощника, который поможет с разбором задачи, когда я в тупик захожу. и, наверное, какой-то дашборд с прогрессом, с большим количеством фильтров по датам тем и так далее. и какие-нибудь напоминалки, например, когда я несколько дней не садился за какую-то тему, на которой я остановился, чтобы мне присылалось уведомление о том, что “респондент 1, пора учиться”.">
+        <div class="turn-meta"><span class="speaker">Респондент 1</span><time>3:23</time></div>
+        <p>Если какой-то общий экзамен для всех, то есть, какой-то общий инструмент для всех экзаменов и какая-то единая входная точка, то, наверное, нужны типовые задачи. Нужно очень-очень много задач на совершенно разные темы. Нужна адаптивность к английскому языку, если это английские зарубежные экзамены. Хочется иметь какого-то виртуального помощника, который поможет с разбором задачи, когда я в тупик захожу. И, наверное, какой-то дашборд с прогрессом, с большим количеством фильтров по датам тем и так далее. И какие-нибудь напоминалки, например, когда я несколько дней не садился за какую-то тему, на которой я остановился, чтобы мне присылалось уведомление о том, что “Респондент 1, пора учиться”.</p></div><div class="turn interviewer" id="i1-11" data-search="интервьюер супер, я поняла. большое тебе спасибо за такие подробные ответы.">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>4:10</time></div>
+        <p>Супер, я поняла. Большое тебе спасибо за такие подробные ответы.</p></div></div>
+    </section><section class="interview" id="interview-2" aria-labelledby="interview-2-title">
+      <div class="interview-head"><div><span class="eyebrow">Интервью 2 · Страницы 3–4</span><h2 id="interview-2-title">Респондент 2</h2><p>Высшая математика · магистратура</p></div><a class="backtop" href="#top">Наверх ↑</a></div>
+      <div class="interview-summary"><p><strong>Основная трудность</strong><br>Сложно заставить себя заниматься; готовых тестов почти не было.</p><p><strong>Что просит</strong><br>Темы и подтемы, школьная база, готовые пробники, смешанные тесты, лёгкая настройка напоминаний.</p></div>
+      <div class="turns"><div class="turn interviewer" id="i2-1" data-search="интервьюер респондент 2, расскажи, пожалуйста, как ты последний раз готовилась к экзамену по математике? что это вообще был за экзамен? насколько он был для тебя важен? и как ты подходила к вопросу подготовки?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>0:24</time></div>
+        <p>Респондент 2, расскажи, пожалуйста, как ты последний раз готовилась к экзамену по математике? Что это вообще был за экзамен? Насколько он был для тебя важен? И как ты подходила к вопросу подготовки?</p></div><div class="turn respondent" id="i2-2" data-search="респондент 2 получается, последний раз я готовилась к экзамену по математике несколько месяцев назад. это была первая моя сессия на магистратуре, и это была математика для... а, нет, это просто высшая математика, у нас такой курс был. я готовилась с нейронкой, она мне создавала тесты, и я их прорешивала. и таким образом пыталась разобраться в теме.">
+        <div class="turn-meta"><span class="speaker">Респондент 2</span><time>0:36</time></div>
+        <p>Получается, последний раз я готовилась к экзамену по математике несколько месяцев назад. Это была первая моя сессия на магистратуре, и это была математика для... А, нет, это просто высшая математика, у нас такой курс был. Я готовилась с нейронкой, она мне создавала тесты, и я их прорешивала. И таким образом пыталась разобраться в теме.</p></div><div class="turn interviewer" id="i2-3" data-search="интервьюер вот. а вот когда ты последний раз готовилась, что было самое неприятное или там негативное, с чем ты столкнулась? может быть, не понравились задачки, которые ты решала, или ты не нашла нужные материалы, не нашла решения задачи, может, что-нибудь другое?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>1:02</time></div>
+        <p>Вот. А вот когда ты последний раз готовилась, что было самое неприятное или там негативное, с чем ты столкнулась? Может быть, не понравились задачки, которые ты решала, или ты не нашла нужные материалы, не нашла решения задачи, может, что-нибудь другое?</p></div><div class="turn respondent" id="i2-4" data-search="респондент 2 ну, самое негативное и неприятное — это то, что мне плохо даётся математика. а помимо этого, что всегда, во-первых, сложно заставить себя сесть за то, что тебе не нравится, плюс я была как-то не очень мотивирована и поэтому могла бы написать лучше, если бы я села за подготовку вовремя. и плюс не было никаких тестовых, кроме демо-версии, где бы я могла нарешивать это в большом количестве. поэтому мне это создавала нейронка.">
+        <div class="turn-meta"><span class="speaker">Респондент 2</span><time>1:18</time></div>
+        <p>Ну, самое негативное и неприятное — это то, что мне плохо даётся математика. А помимо этого, что всегда, во-первых, сложно заставить себя сесть за то, что тебе не нравится, плюс я была как-то не очень мотивирована и поэтому могла бы написать лучше, если бы я села за подготовку вовремя. И плюс не было никаких тестовых, кроме демо-версии, где бы я могла нарешивать это в большом количестве. Поэтому мне это создавала нейронка.</p></div><div class="turn interviewer" id="i2-5" data-search="интервьюер то есть, по сути, не хватало пинка и не хватало какой-нибудь базы задач большой, правильно? а почему откладывала на потом? чего тебе не хватало для поднятия мотивации?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>1:56</time></div>
+        <p>То есть, по сути, не хватало пинка и не хватало какой-нибудь базы задач большой, правильно? А почему откладывала на потом? Чего тебе не хватало для поднятия мотивации?</p></div><div class="turn respondent" id="i2-6" data-search="респондент 2 да, я про большую базу. я даже не знаю, что на это отвечать. ну, просто не хватало пинка, потому что это тяжело, и ты не можешь подходить к этому так же, как к скроллингу ленты, и что-то запоминать сложно. и самой разбираться в этом тяжело. то есть, я говорю, единственное, что меня как-то спасло, что в последний момент я спохватилась и сама начала себе делать эти тесты.">
+        <div class="turn-meta"><span class="speaker">Респондент 2</span><time>2:12</time></div>
+        <p>Да, я про большую базу. Я даже не знаю, что на это отвечать. Ну, просто не хватало пинка, потому что это тяжело, и ты не можешь подходить к этому так же, как к скроллингу ленты, и что-то запоминать сложно. И самой разбираться в этом тяжело. То есть, я говорю, единственное, что меня как-то спасло, что в последний момент я спохватилась и сама начала себе делать эти тесты.</p></div><div class="turn interviewer" id="i2-7" data-search="интервьюер а если вернуться к проблеме напоминаний и поднятия мотивации, ты пользовалась, может быть, каким-нибудь инструментом с напоминаниями о тренировках? и если да, если нет, то почему?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>2:39</time></div>
+        <p>А если вернуться к проблеме напоминаний и поднятия мотивации, ты пользовалась, может быть, каким-нибудь инструментом с напоминаниями о тренировках? И если да, если нет, то почему?</p></div><div class="turn respondent" id="i2-8" data-search="респондент 2 нет, не пользовалась. обычно на их настройку нужно реально много времени. и каждый раз планировать себе пуш в разное время — это, как сказать, слишком много занимает моей энергии. а заниматься самой сложно, в общем, всё сложно.">
+        <div class="turn-meta"><span class="speaker">Респондент 2</span><time>2:50</time></div>
+        <p>Нет, не пользовалась. Обычно на их настройку нужно реально много времени. И каждый раз планировать себе пуш в разное время — это, как сказать, слишком много занимает моей энергии. А заниматься самой сложно, в общем, всё сложно.</p></div><div class="turn interviewer" id="i2-9" data-search="интервьюер то есть, не хватает какой-то гибкости с тем, что ты в одном месте быстро настраиваешь себе пуши, понимая, в какое время, в какой день они будут актуальны, да?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>3:18</time></div>
+        <p>То есть, не хватает какой-то гибкости с тем, что ты в одном месте быстро настраиваешь себе пуши, понимая, в какое время, в какой день они будут актуальны, да?</p></div><div class="turn respondent" id="i2-10" data-search="респондент 2 да.">
+        <div class="turn-meta"><span class="speaker">Респондент 2</span><time>3:25</time></div>
+        <p>Да.</p></div><div class="turn interviewer" id="i2-11" data-search="интервьюер окей. а если представить свой идеальный инструмент по подготовке к экзамену по математике, каким он должен быть в твоём понимании?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>3:27</time></div>
+        <p>Окей. А если представить свой идеальный инструмент по подготовке к экзамену по математике, каким он должен быть в твоём понимании?</p></div><div class="turn respondent" id="i2-12" data-search="респондент 2 допустим, я бы хотела, чтобы это была платформа, где сосредоточено множество тем и подтем, и я могла переходить к тому, что мне нужно. пусть это будет обычная математика, математика для анализа данных и так далее. и, учитывая то, что я занималась математикой углублённо в одиннадцатом классе, то было бы круто, чтобы там было ещё школьная программа, потому что я ей занималась последний раз в одиннадцатом классе, и чтобы что-то себе напомнить. и было бы круто, если бы там ещё, кстати, были готовые тесты, которые, когда я прорешала по номерам, я могла бы составить себе тест из разных задач и тоже его решить.">
+        <div class="turn-meta"><span class="speaker">Респондент 2</span><time>3:35</time></div>
+        <p>Допустим, я бы хотела, чтобы это была платформа, где сосредоточено множество тем и подтем, и я могла переходить к тому, что мне нужно. Пусть это будет обычная математика, математика для анализа данных и так далее. И, учитывая то, что я занималась математикой углублённо в одиннадцатом классе, то было бы круто, чтобы там было ещё школьная программа, потому что я ей занималась последний раз в одиннадцатом классе, и чтобы что-то себе напомнить. И было бы круто, если бы там ещё, кстати, были готовые тесты, которые, когда я прорешала по номерам, я могла бы составить себе тест из разных задач и тоже его решить.</p></div><div class="turn interviewer" id="i2-13" data-search="интервьюер наподобие готовых пробников каких-нибудь?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>4:09</time></div>
+        <p>Наподобие готовых пробников каких-нибудь?</p></div><div class="turn respondent" id="i2-14" data-search="респондент 2 да, готовые пробники, мне кажется, это круто, потому что их можно нарешивать.">
+        <div class="turn-meta"><span class="speaker">Респондент 2</span><time>4:13</time></div>
+        <p>Да, готовые пробники, мне кажется, это круто, потому что их можно нарешивать.</p></div><div class="turn interviewer" id="i2-15" data-search="интервьюер понял, да. спасибо большое за ваши ответы!">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>4:19</time></div>
+        <p>Понял, да. Спасибо большое за ваши ответы!</p></div></div>
+    </section><section class="interview" id="interview-3" aria-labelledby="interview-3-title">
+      <div class="interview-head"><div><span class="eyebrow">Интервью 3 · Страницы 5–6</span><h2 id="interview-3-title">Респондент 3</h2><p>ЕГЭ · воспоминание о школьной подготовке</p></div><a class="backtop" href="#top">Наверх ↑</a></div>
+      <div class="interview-summary"><p><strong>Основная трудность</strong><br>Прокрастинация, несколько экзаменов и лишние затраты времени на сторонние инструменты.</p><p><strong>Что просит</strong><br>Больше экзаменов и детализации, уведомления по почте или во ВКонтакте с настройкой частоты.</p></div>
+      <div class="turns"><div class="turn interviewer" id="i3-1" data-search="интервьюер расскажи, пожалуйста, как ты в последний раз готовилась к экзамену или тесту? что это был за экзамен?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>0:00</time></div>
+        <p>Расскажи, пожалуйста, как ты в последний раз готовилась к экзамену или тесту? Что это был за экзамен?</p></div><div class="turn respondent" id="i3-2" data-search="респондент 3 последний раз серьёзно я готовилась к экзаменам ещё в школе, когда я сдавала егэ, и в тот момент нужно было готовиться сразу к нескольким экзаменам одновременно.">
+        <div class="turn-meta"><span class="speaker">Респондент 3</span><time>0:06</time></div>
+        <p>Последний раз серьёзно я готовилась к экзаменам ещё в школе, когда я сдавала ЕГЭ, и в тот момент нужно было готовиться сразу к нескольким экзаменам одновременно.</p></div><div class="turn interviewer" id="i3-3" data-search="интервьюер расскажи, с какими трудностями ты столкнулась во время подготовки? что было для тебя самым неприятным?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>0:17</time></div>
+        <p>Расскажи, с какими трудностями ты столкнулась во время подготовки? Что было для тебя самым неприятным?</p></div><div class="turn respondent" id="i3-4" data-search="респондент 3 самое сложное было заставить делать себя что-то самостоятельно, когда никто не контролирует этот процесс, не следит, не стоит за собой. сложно было регулярно садиться за занятия и не отвлекаться на другие дела по типу скроллинга ленты.">
+        <div class="turn-meta"><span class="speaker">Респондент 3</span><time>0:24</time></div>
+        <p>Самое сложное было заставить делать себя что-то самостоятельно, когда никто не контролирует этот процесс, не следит, не стоит за собой. Сложно было регулярно садиться за занятия и не отвлекаться на другие дела по типу скроллинга ленты.</p></div><div class="turn interviewer" id="i3-5" data-search="интервьюер а почему ты откладывала подготовку? чего тебе не хватало?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>0:42</time></div>
+        <p>А почему ты откладывала подготовку? Чего тебе не хватало?</p></div><div class="turn respondent" id="i3-6" data-search="респондент 3 мне кажется, в силу возраста я не совсем понимала, что мне хочется. хотелось заниматься совсем другими делами, а не постоянно учиться, и не могла выставить приоритеты правильно, не осознавала, насколько экзамены важны для будущего.">
+        <div class="turn-meta"><span class="speaker">Респондент 3</span><time>0:47</time></div>
+        <p>Мне кажется, в силу возраста я не совсем понимала, что мне хочется. Хотелось заниматься совсем другими делами, а не постоянно учиться, и не могла выставить приоритеты правильно, не осознавала, насколько экзамены важны для будущего.</p></div><div class="turn interviewer" id="i3-7" data-search="интервьюер пользовалась ли ты какими-нибудь приложениями или сервисами с напоминанием об учёбе или для повышения мотивации?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>1:03</time></div>
+        <p>Пользовалась ли ты какими-нибудь приложениями или сервисами с напоминанием об учёбе или для повышения мотивации?</p></div><div class="turn respondent" id="i3-8" data-search="респондент 3 нет, специально дополнительными сервисами я не пользовалась. не привыкла планировать учёбу через какие-либо сторонние приложения, потому что, мне кажется, что на это тратится ещё дополнительное время, которого и так мало для качественной подготовки.">
+        <div class="turn-meta"><span class="speaker">Респондент 3</span><time>1:10</time></div>
+        <p>Нет, специально дополнительными сервисами я не пользовалась. Не привыкла планировать учёбу через какие-либо сторонние приложения, потому что, мне кажется, что на это тратится ещё дополнительное время, которого и так мало для качественной подготовки.</p></div><div class="turn interviewer" id="i3-9" data-search="интервьюер я поняла. и ещё подскажи, пожалуйста, ты можешь представить свой идеальный инструмент для подготовки к экзаменам? каким он должен быть?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>1:28</time></div>
+        <p>Я поняла. И ещё подскажи, пожалуйста, ты можешь представить свой идеальный инструмент для подготовки к экзаменам? Каким он должен быть?</p></div><div class="turn respondent" id="i3-10" data-search="респондент 3 в целом, когда я сдавала егэ, было всё достаточно удобно, как это осуществляется. осуществлялось и в школе, потому что существовали различные сайты и платформы, на которых можно было найти всё: различные задания, материалы находились в одном месте. хотелось бы видеть что-то похожее, только с более широким выбором конкретных экзаменов или более детальной разбивкой по темам.">
+        <div class="turn-meta"><span class="speaker">Респондент 3</span><time>1:38</time></div>
+        <p>В целом, когда я сдавала ЕГЭ, было всё достаточно удобно, как это осуществляется. Осуществлялось и в школе, потому что существовали различные сайты и платформы, на которых можно было найти всё: различные задания, материалы находились в одном месте. Хотелось бы видеть что-то похожее, только с более широким выбором конкретных экзаменов или более детальной разбивкой по темам.</p></div><div class="turn interviewer" id="i3-11" data-search="интервьюер поняла. и последний вопрос. представь, что такая платформа для подготовки была бы привязана к какому то каналу коммуникации, и присылала бы тебе напоминания о занятиях прямо в удобное время и место. тебе было бы удобно пользоваться таким форматом? если да, почему? если нет, почему? где ты бы хотела получать уведомления?">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>2:02</time></div>
+        <p>Поняла. И последний вопрос. Представь, что такая платформа для подготовки была бы привязана к какому то каналу коммуникации, и присылала бы тебе напоминания о занятиях прямо в удобное время и место. Тебе было бы удобно пользоваться таким форматом? Если да, почему? Если нет, почему? Где ты бы хотела получать уведомления?</p></div><div class="turn respondent" id="i3-12" data-search="респондент 3 да, это нужный для меня функционал, потому что помогает справляться с проблемой прокрастинации и помогает с дисциплиной. думаю, самое удобное - это почта или вконтакте, потому что для них необязателен vpn, а еще я и так регулярно пользуюсь, и, поэтому, не пришлось скачивать какие-либо сторонние приложения, иметь отдельные сайты. мне кажется, такие напоминания дополнительно меня бы мотивировали. но тут стоит учитывать, чтобы уведомления можно было бы настраивать отдельно под свои запросы, чтобы они не слишком часто приходили и не заставляли меня выключать их.">
+        <div class="turn-meta"><span class="speaker">Респондент 3</span><time>2:19</time></div>
+        <p>Да, это нужный для меня функционал, потому что помогает справляться с проблемой прокрастинации и помогает с дисциплиной. Думаю, самое удобное - это почта или Вконтакте, потому что для них необязателен VPN, а еще я и так регулярно пользуюсь, и, поэтому, не пришлось скачивать какие-либо сторонние приложения, иметь отдельные сайты. Мне кажется, такие напоминания дополнительно меня бы мотивировали. Но тут стоит учитывать, чтобы уведомления можно было бы настраивать отдельно под свои запросы, чтобы они не слишком часто приходили и не заставляли меня выключать их.</p></div><div class="turn interviewer" id="i3-13" data-search="интервьюер угу. я поняла, спасибо.">
+        <div class="turn-meta"><span class="speaker">Интервьюер</span><time>2:47</time></div>
+        <p>Угу. Я поняла, спасибо.</p></div></div>
+    </section>
+</div></section>
+
+<footer>Тренажёр по математике · индивидуальный проект · команда 3</footer>
+</main>
+<script>
+const search = document.getElementById('transcript-search');
+const turns = [...document.querySelectorAll('.turn')];
+const count = document.getElementById('search-count');
+function filterTurns() {
+  const q = search.value.trim().toLocaleLowerCase('ru');
+  let visible = 0;
+  for (const turn of turns) {
+    const show = !q || turn.dataset.search.includes(q);
+    turn.hidden = !show;
+    if (show) visible++;
+  }
+  count.textContent = q ? `Найдено реплик: ${visible}` : '';
+}
+search.addEventListener('input', filterTurns);
+window.addEventListener('beforeprint', () => { search.value = ''; filterTurns(); });
+</script>
+</body>
+</html>
